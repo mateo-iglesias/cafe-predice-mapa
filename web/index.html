@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Predice: cosecha de café por municipio</title>
+<meta name="description" content="Pronóstico de la cosecha de café 2026 para 636 municipios de Colombia, con su rango y su error.">
+<meta property="og:title" content="Café Predice: cosecha de café por municipio">
+<meta property="og:description" content="Toca un municipio y mira su cosecha esperada en 2026, su rango y su error.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Café Predice</h1>
+    <p>Cosecha de café esperada en 2026. Toca un municipio.</p>
+  </div>
+  <form id="buscador" role="search">
+    <label for="buscar">Buscar municipio</label>
+    <input id="buscar" list="lista" autocomplete="off" placeholder="Ej.: Pitalito, Huila">
+    <datalist id="lista"></datalist>
+  </form>
+</header>
+<main>
+  <div class="zona-mapa">
+    <div id="mapa" aria-label="Mapa de municipios cafeteros"></div>
+    <div id="leyenda"></div>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<footer>
+  <details>
+    <summary>Cómo se hizo y qué límites tiene</summary>
+    <ul>
+      <li><b>Método:</b> promedio del rendimiento de los 3 años anteriores, ajustado con la producción nacional hasta agosto de 2026, por el área cosechada en 2025. Se probaron LightGBM y una red neuronal, y no fueron más precisos.</li>
+      <li><b>Error:</b> en pruebas de 2016 a 2025, el error fue de 17 % a un año y de 21 % a dos años.</li>
+      <li><b>Rango:</b> acertó en 85 de cada 100 casos a un año, y en 74 de cada 100 a dos años.</li>
+      <li><b>Cifras dudosas:</b> en 2014, 2016, 2018, 2020, 2024 y 2025 más de la mitad de los municipios cambió casi lo mismo. Es probable que esas cifras se calcularan y no se observaran en cada lugar.</li>
+      <li><b>El Niño:</b> el efecto se midió en la producción nacional desde 1959 y se aplica igual a todos los municipios. Es una coincidencia histórica, no una prueba de causa.</li>
+      <li>No reemplaza el consejo de un técnico ni sirve para tomar decisiones de crédito o venta.</li>
+    </ul>
+  </details>
+  <p>Datos: Evaluaciones Agropecuarias Municipales (<a href="https://www.datos.gov.co/d/2pnw-mmge">2007-2018</a>, <a href="https://www.datos.gov.co/d/uejq-wxrr">2019-2025</a>, CC BY-SA 4.0), <a href="https://federaciondecafeteros.org/estadisticas-cafeteras/">estadísticas de la Federación Nacional de Cafeteros</a>, índice RONI de la NOAA y mapa del DANE. Proyecto independiente, sin vínculo con estas entidades ni con Cenicafé.</p>
+</footer>
+<script src="lib/leaflet.js"></script>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
