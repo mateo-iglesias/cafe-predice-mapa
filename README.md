@@ -6,11 +6,13 @@ Pronóstico de la cosecha de café de 636 municipios de Colombia, en un mapa web
 
 ![Mapa con la cosecha esperada en Pitalito, Huila](pagina.jpg)
 
-Al tocar un municipio se ve su cosecha esperada en 2026, el rango probable, qué pasaría en 2027
-con El Niño o La Niña, qué influyó en el cálculo y cuánto falló el método en años pasados.
+Al tocar un municipio se ve su cosecha esperada en 2027, el rango probable, cómo cambia
+con El Niño o La Niña, el estimado de 2026, qué influyó en el cálculo y cuánto falló el método en años pasados.
 
 ## Resultados
-- **Cosecha esperada en 2026:** 732.822 toneladas de café verde, con datos hasta agosto de 2026.
+- **Cosecha esperada en 2027:** 874.145 toneladas de café verde si se confirma un Niño fuerte, 784.310 en
+  un año normal y 713.661 con La Niña.
+- **Estimado de 2026:** 732.822 toneladas, con datos hasta agosto. La cifra oficial por municipio aún no existe.
 - **Error:** 17 % a un año y 21 % a dos años, en pruebas de 2016 a 2025. Si se cuentan solo los
   7 años con datos más confiables desde 2013, el error a un año sube a 21 %.
 - **Rango:** debía acertar 80 de cada 100 veces. Acertó 85 a un año y 74 a dos años, así que el

@@ -1,8 +1,8 @@
 "use strict";
 (() => {
-  const { mun, factor, anios, dudosos, total } = window.DATOS;
+  const { mun, factor, f27, anios, dudosos, total, total27 } = window.DATOS;
   const $ = (id) => document.getElementById(id);
-  const GRANO = "#74401f", CLARO = "#dcb68a", CEREZA = "#c0273d", SIN = "#e7e6e4";
+  const GRANO = "#74401f", CLARO = "#dcb68a", CEREZA = "#c0273d", ROSA = "#e3a0a9", SIN = "#e7e6e4";
   const TRAMOS = [[3000, "#3a1a0d", "más de 3.000"], [1000, "#74401f", "1.000 a 3.000"],
     [300, "#aa6c38", "300 a 1.000"], [50, "#d39d62", "50 a 300"], [0, "#f0cf9a", "menos de 50"]];
   const ESCENARIOS = [["nino_fuerte", "Niño fuerte"], ["nino_debil", "Niño débil"], ["normal", "Año normal"], ["nina", "La Niña"]];
@@ -11,7 +11,7 @@
   const num = (v) => v.toLocaleString("es-CO", { maximumFractionDigits: v < 10 ? 1 : 0, useGrouping: "always" });
   const ton = (v) => `${num(v)} t`;
   const dec = (v) => v.toLocaleString("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const color = (c) => mun[c] ? TRAMOS.find(([min]) => mun[c].p[1] >= min)[1] : SIN;
+  const color = (c) => mun[c] ? TRAMOS.find(([min]) => mun[c].e[escenario][1] >= min)[1] : SIN;
   const texto = (s) => { const d = document.createElement("i"); d.textContent = s; return d.innerHTML; };
 
   const mapa = L.map("mapa", { preferCanvas: true, minZoom: 5, maxZoom: 11, zoomSnap: 0.25, attributionControl: false, zoomControl: false });
@@ -23,7 +23,7 @@
     onEachFeature: (f, l) => {
       const { c, n, d } = f.properties, m = mun[c];
       capas[c] = l;
-      l.bindTooltip(`<b>${texto(m ? m.n : n)}</b>, ${texto(m ? m.d : d)}<br>${m ? ton(m.p[1]) : "Sin pronóstico"}`, { sticky: true });
+      l.bindTooltip(() => `<b>${texto(m ? m.n : n)}</b>, ${texto(m ? m.d : d)}<br>${m ? `${ton(m.e[escenario][1])} en 2027` : "Sin pronóstico"}`, { sticky: true });
       l.on("click", () => elegir(c, false));
     },
   }).addTo(mapa);
@@ -44,38 +44,46 @@
   }
 
   function grafica(m) {
-    const W = 360, H = 150, abajo = 128, paso = W / (anios.length + 1), ancho = Math.min(18, paso - 5);
-    const tope = Math.max(...m.h.filter((v) => v !== null), m.p[2]) || 1, y = (v) => abajo - (v / tope) * 108;
+    const W = 360, H = 150, abajo = 128, paso = W / (anios.length + 2), ancho = Math.min(18, paso - 5), e = m.e[escenario];
+    const tope = Math.max(...m.h.filter((v) => v !== null), ...ESCENARIOS.map(([s]) => m.e[s][2])) || 1, y = (v) => abajo - (v / tope) * 108;
     const barra = (i, v, c, t) => v === null ? "" :
       `<rect x="${i * paso + (paso - ancho) / 2}" y="${y(v)}" width="${ancho}" height="${Math.max(abajo - y(v), 0.5)}" rx="2" fill="${c}"><title>${t}: ${ton(v)}</title></rect>`;
-    const k = anios.length, cx = k * paso + paso / 2;
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Producción de 2013 a 2025 y pronóstico de 2026">
+    const k = anios.length + 1, cx = k * paso + paso / 2;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Producción de 2013 a 2025, estimado de 2026 y pronóstico de 2027">
       <line x1="0" x2="${W}" y1="${abajo}" y2="${abajo}" stroke="#b7a08d"/>
       ${anios.map((a, i) => barra(i, m.h[i], dudosos.includes(a) ? CLARO : GRANO, a)).join("")}
-      ${barra(k, m.p[1], CEREZA, "2026, esperado")}
-      <path d="M${cx} ${y(m.p[2])}V${y(m.p[0])}M${cx - 5} ${y(m.p[2])}h10M${cx - 5} ${y(m.p[0])}h10" stroke="#2b1a12" stroke-width="1.5" fill="none"/>
-      ${[0, 4, 8, k].map((i) => `<text x="${i * paso + paso / 2}" y="144" text-anchor="middle">${anios[i] || 2026}</text>`).join("")}
-      <text x="0" y="11">Máximo: ${ton(tope)}</text></svg>
-      <p class="clave"><span><i style="background:${GRANO}"></i>dato oficial</span><span><i style="background:${CLARO}"></i>dato oficial dudoso</span><span><i style="background:${CEREZA}"></i>pronóstico y su rango</span></p>`;
+      ${barra(k - 1, m.p[1], ROSA, "2026, estimado")}${barra(k, e[1], CEREZA, "2027, pronóstico")}
+      <path d="M${cx} ${y(e[2])}V${y(e[0])}M${cx - 5} ${y(e[2])}h10M${cx - 5} ${y(e[0])}h10" stroke="#2b1a12" stroke-width="1.5" fill="none"/>
+      ${[0, 4, 8, k].map((i) => `<text x="${i * paso + paso / 2}" y="144" text-anchor="middle">${anios[i] || 2027}</text>`).join("")}
+      <text x="0" y="11">Tope: ${ton(tope)}</text></svg>
+      <p class="clave"><span><i style="background:${GRANO}"></i>dato oficial</span><span><i style="background:${CLARO}"></i>dato oficial dudoso</span><span><i style="background:${CEREZA}"></i>pronóstico 2027 y su rango</span><span><i style="background:${ROSA}"></i>2026, estimado</span></p>`;
   }
 
+  const nombreE = () => ESCENARIOS.find(([k]) => k === escenario)[1];
+  const cambioE = () => { const c = Math.round(100 * (f27[escenario] - 1)); return `${c > 0 ? "+" : c < 0 ? "−" : ""}${Math.abs(c)} %`; };
+  const botones = () => `<p class="si">Si en 2027 hay…</p><div class="botones">${ESCENARIOS.map(([k, t]) =>
+    `<button type="button" data-e="${k}" aria-pressed="${k === escenario}">${t}</button>`).join("")}</div>`;
+  const INDICE = '<p class="nota">Lo más probable hoy es Niño fuerte: el índice de septiembre a noviembre de 2026 fue 2,15.</p>';
+
   function ejemplo(m) {
-    const cambio = Math.round(100 * (factor - 1));
-    $("ejemplo-titulo").textContent = `La cuenta, con el ejemplo de ${m.n}`;
-    $("ejemplo").innerHTML = `<div><b>${dec(m.r3)} t/ha</b><span>promedio de sus últimos 3 años</span></div><em>→</em>
-      <div><b>${cambio > 0 ? "+" : "−"}${Math.abs(cambio)} %</b><span>ajuste por cómo viene el país: queda en ${dec(m.r)} t/ha</span></div><em>×</em>
+    $("ejemplo-titulo").textContent = `La cuenta de 2027, con el ejemplo de ${m.n}`;
+    $("ejemplo").innerHTML = `<div><b>${dec(m.b)} t/ha</b><span>promedio de 2024, 2025 y el estimado de 2026</span></div><em>→</em>
+      <div><b>${cambioE()}</b><span>ajuste por el clima (${nombreE()}): queda en ${dec(m.b * f27[escenario])} t/ha</span></div><em>×</em>
       <div><b>${num(m.area)} ha</b><span>área cosechada en 2025</span></div><em>=</em>
-      <div><b>${ton(m.p[1])}</b><span>cosecha esperada en 2026</span></div>`;
+      <div><b>${ton(m.e[escenario][1])}</b><span>cosecha esperada en 2027</span></div>`;
   }
 
   function pintar() {
     const p = $("panel"), m = mun[elegido];
     ejemplo(m || mun["41551"]); // Pitalito, la cosecha más grande
     if (!elegido) {
-      p.innerHTML = `<h2>Colombia</h2><p class="grande">${num(total)} <small>toneladas esperadas en 2026</small></p>
+      p.innerHTML = `<h2>Colombia</h2><p class="grande">${num(total27[escenario])} <small>toneladas esperadas en 2027</small></p>
         <p class="nota">Suma de ${Object.keys(mun).length} municipios, en café verde.</p>
-        <section><h3>Las cinco cosechas más grandes</h3><dl>${Object.values(mun).sort((a, b) => b.p[1] - a.p[1]).slice(0, 5)
-          .map((x) => `<dt>${texto(x.n)}, ${texto(x.d)}</dt><dd>${ton(x.p[1])}</dd>`).join("")}</dl></section>
+        ${botones()}${INDICE}
+        <p class="aviso"><b>Es solo cantidad.</b> El Niño también puede dañar la calidad del grano. <a href="#nino">Ver por qué</a></p>
+        <section><h3>Las cinco cosechas más grandes</h3><dl>${Object.values(mun).sort((a, b) => b.e[escenario][1] - a.e[escenario][1]).slice(0, 5)
+          .map((x) => `<dt>${texto(x.n)}, ${texto(x.d)}</dt><dd>${ton(x.e[escenario][1])}</dd>`).join("")}</dl></section>
+        <section><h3>¿Y 2026?</h3><p>Se estiman ${ton(total)}, con datos hasta agosto. La cifra oficial por municipio todavía no existe.</p></section>
         <section><p>Toca un municipio en el mapa, o búscalo por su nombre, para ver su cosecha esperada, su rango y su historia.</p></section>`;
       return;
     }
@@ -84,27 +92,26 @@
       p.innerHTML = `<h2>${texto(f.n)}</h2><p class="depto">${texto(f.d)}</p><section><p>No hay pronóstico: no tiene datos recientes suficientes de café.</p></section>`;
       return;
     }
-    const cambio = Math.round(100 * (factor - 1)), e = m.e[escenario];
+    const e = m.e[escenario];
     p.innerHTML = `<h2>${texto(m.n)}</h2><p class="depto">${texto(m.d)}</p>
-      <p class="grande">${num(m.p[1])} <small>toneladas en 2026</small></p>
-      <p>Rango: de ${num(m.p[0])} a ${ton(m.p[2])}</p>
-      <section><h3>Si en 2027 hay…</h3>
-        <div class="botones">${ESCENARIOS.map(([k, t]) => `<button type="button" data-e="${k}" aria-pressed="${k === escenario}">${t}</button>`).join("")}</div>
-        <p class="valor">${ton(e[1])}</p><p>Rango: de ${num(e[0])} a ${ton(e[2])}</p>
-        <p class="nota">El índice de septiembre a noviembre de 2026 (2,15) apunta a Niño fuerte. Este rango es menos seguro que el de 2026.</p><p class="aviso"><b>Es solo cantidad, con el promedio del país.</b> El Niño puede dañar la calidad y bajar la cosecha en zonas bajas o secas. <a href="#nino">Ver por qué</a></p></section>
-      <section><h3>Qué influyó en el pronóstico de 2026</h3><dl>
-        <dt>Rendimiento medio de los últimos 3 años</dt><dd>${dec(m.r3)} t/ha</dd>
-        <dt>Ajuste por la producción del país</dt><dd>${cambio > 0 ? "+" : "−"}${Math.abs(cambio)} %</dd>
-        <dt>Rendimiento esperado</dt><dd>${dec(m.r)} t/ha</dd>
+      <p class="grande">${num(e[1])} <small>toneladas en 2027</small></p>
+      <p>Rango: de ${num(e[0])} a ${ton(e[2])}</p>
+      ${botones()}${INDICE}
+      <p class="aviso"><b>Es solo cantidad, con el promedio del país.</b> El Niño puede dañar la calidad y bajar la cosecha en zonas bajas o secas. <a href="#nino">Ver por qué</a></p>
+      <section><h3>Qué influyó en el pronóstico de 2027</h3><dl>
+        <dt>Rendimiento medio de 2024 a 2026</dt><dd>${dec(m.b)} t/ha</dd>
+        <dt>Ajuste por el clima: ${nombreE()}</dt><dd>${cambioE()}</dd>
+        <dt>Rendimiento esperado</dt><dd>${dec(m.b * f27[escenario])} t/ha</dd>
         <dt>Área cosechada en 2025</dt><dd>${num(m.area)} ha</dd></dl></section>
+      <section><h3>¿Y 2026?</h3><p>Se estiman <b>${ton(m.p[1])}</b> (de ${num(m.p[0])} a ${num(m.p[2])}). La cifra oficial por municipio todavía no existe.</p></section>
       <section><h3>Cuánto falló antes</h3>${m.err === null ? "<p>No hay años suficientes para medirlo.</p>"
-        : `<p><span class="valor">${m.err} %</span> de error medio en el rendimiento</p><p class="nota">Medido en ${m.ne} ${m.ne === 1 ? "año" : "años"} con datos confiables.</p>`}</section>
+        : `<p><span class="valor">${m.err} %</span> de error medio en el rendimiento, a dos años</p><p class="nota">Medido en ${m.ne} ${m.ne === 1 ? "año" : "años"} con datos confiables.</p>`}</section>
       <section><h3>Producción por año</h3>${grafica(m)}</section>`;
   }
   $("panel").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-e]");
     if (!b) return;
-    escenario = b.dataset.e; pintar();
+    escenario = b.dataset.e; capa.setStyle(base); pintar();
     $("panel").querySelector(`[data-e=${escenario}]`).focus({ preventScroll: true });
   });
 
@@ -121,7 +128,8 @@
   $("buscar").addEventListener("input", () => { $("buscar").setCustomValidity(""); buscar(true); });
   $("buscador").addEventListener("submit", (ev) => { ev.preventDefault(); $("buscar").setCustomValidity(""); buscar(false); });
 
-  $("leyenda").innerHTML = "<b>Toneladas en 2026</b>" + TRAMOS.map(([, c, t]) => `<div><i style="background:${c}"></i>${t}</div>`).join("")
+  $("ajuste-pais").textContent = `${factor < 1 ? "−" : "+"}${Math.abs(Math.round(100 * (factor - 1)))} %`;
+  $("leyenda").innerHTML = "<b>Toneladas en 2027</b>" + TRAMOS.map(([, c, t]) => `<div><i style="background:${c}"></i>${t}</div>`).join("")
     + '<div><i style="background:' + SIN + '"></i>sin pronóstico</div>';
   addEventListener("resize", () => { mapa.invalidateSize(); if (!elegido) encuadrar(); });
   pintar();

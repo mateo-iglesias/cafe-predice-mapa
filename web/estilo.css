@@ -46,6 +46,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; border-bottom
 .grande { font-size: 2.4rem; font-weight: 700; line-height: 1.1; margin-top: 14px; color: var(--grano); font-variant-numeric: tabular-nums; }
 .grande small { display: inline-block; font-size: 1rem; font-weight: 500; color: var(--tinta); }
 #panel section { border-top: 1px solid var(--linea); margin-top: 18px; padding-top: 14px; }
+.si { font-weight: 600; margin: 18px 0 8px; }
 .botones { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
 .botones button { font: inherit; font-size: .92rem; min-height: 44px; border: 1px solid #b7a08d; border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
 .botones button:hover { background: var(--tenue); }

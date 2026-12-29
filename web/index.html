@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Café Predice: cosecha de café por municipio</title>
-<meta name="description" content="Pronóstico de la cosecha de café 2026 para 636 municipios de Colombia, con su rango, su error y la explicación de cómo se hizo.">
+<meta name="description" content="Pronóstico de la cosecha de café 2027 para 636 municipios de Colombia, con su rango, su error y la explicación de cómo se hizo.">
 <meta name="theme-color" content="#2e160c">
 <meta property="og:title" content="Café Predice: cosecha de café por municipio">
-<meta property="og:description" content="Toca un municipio y mira su cosecha esperada en 2026, su rango y su error.">
+<meta property="og:description" content="Toca un municipio y mira su cosecha esperada en 2027, su rango y su error.">
 <meta property="og:type" content="website">
-<link rel="icon" href="icono.svg?v=20261229" type="image/svg+xml">
+<link rel="icon" href="icono.svg?v=20261229b" type="image/svg+xml">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=20261229">
+<link rel="stylesheet" href="estilo.css?v=20261229b">
 </head>
 <body>
 <header>
   <div class="marca">
-    <img src="icono.svg?v=20261229" alt="" width="48" height="48">
+    <img src="icono.svg?v=20261229b" alt="" width="48" height="48">
     <div>
       <h1>Café Predice</h1>
-      <p>Cosecha de café esperada en 2026, municipio por municipio</p>
+      <p>Cosecha de café esperada en 2027, municipio por municipio</p>
     </div>
   </div>
   <nav aria-label="Secciones">
@@ -56,23 +56,23 @@
       </ol>
       <h3 id="ejemplo-titulo"></h3>
       <div id="ejemplo" class="cuenta"></div>
-      <p class="nota">Toca otro municipio en el mapa y esta cuenta cambia. El ajuste del país compara la producción nacional de los últimos 12 meses, hasta agosto de 2026, con la de los 3 años anteriores.</p>
+      <p class="nota">Toca otro municipio en el mapa y esta cuenta cambia; también al cambiar el clima. El 2026 es un estimado porque la cifra oficial por municipio todavía no existe: se toma el promedio de sus 3 años anteriores y se ajusta (<span id="ajuste-pais"></span>) según la producción del país hasta agosto de 2026.</p>
     </div>
   </section>
 
   <section id="precision">
     <h2>Qué tan bueno es</h2>
     <div>
-      <p class="entrada">Sirve para orientarse, pero no es exacto. A un año falla cerca del 17 %: si dice 100 toneladas, lo normal es equivocarse por unas 17.</p>
+      <p class="entrada">Sirve para orientarse, pero no es exacto. El pronóstico de 2027 falla cerca del 21 %: si dice 100 toneladas, lo normal es equivocarse por unas 21.</p>
       <dl class="cifras">
-        <div><dt>Error a un año</dt><dd>17 %</dd></div>
-        <div><dt>Error a dos años</dt><dd>21 %</dd></div>
-        <div><dt>El rango acertó a un año</dt><dd>85 de 100</dd></div>
-        <div><dt>El rango acertó a dos años</dt><dd>74 de 100</dd></div>
+        <div><dt>Error de 2027, a dos años</dt><dd>21 %</dd></div>
+        <div><dt>Aciertos del rango de 2027</dt><dd>74 de 100</dd></div>
+        <div><dt>Error de 2026, a un año</dt><dd>17 %</dd></div>
+        <div><dt>Aciertos del rango de 2026</dt><dd>85 de 100</dd></div>
       </dl>
-      <p class="nota">Pruebas de 2016 a 2025. El rango debía acertar 80 de cada 100 veces: el de 2027 se queda corto.</p>
+      <p class="nota">Pruebas de 2016 a 2025. Para 2027 son dos años porque el último dato oficial por municipio es de 2025. El rango debía acertar 80 de cada 100 veces: el de 2027 se queda corto.</p>
       <h3>La competencia entre métodos</h3>
-      <p>Error en toneladas en los 7 años con datos más confiables. Menos es mejor.</p>
+      <p>Error en toneladas al pronosticar a un año, en los 7 años con datos más confiables. Menos es mejor.</p>
       <div class="tabla"><table class="metodos">
         <thead><tr><th scope="col">Método</th><th scope="col">Error</th></tr></thead>
         <tbody>
@@ -113,8 +113,8 @@
       <p>Cenicafé explica que <a href="https://publicaciones.cenicafe.org/index.php/avances_tecnicos/article/download/503/556/516">El Niño no es una amenaza igual en todas partes</a>. Otra de sus publicaciones, el Avance Técnico 390, señala que sufren más las zonas cálidas, con poca lluvia o suelos que guardan poca agua, y que en lugares muy lluviosos y con poco sol puede incluso ayudar a la cosecha.</p>
       <p>Un <a href="https://ideas.repec.org/a/bla/agecon/v49y2018i5p623-633.html">estudio de 2018 sobre Colombia</a> también encontró que la producción nacional sube después de El Niño y baja con La Niña, y que el efecto total es pequeño.</p>
       <h3>Qué muestra el mapa</h3>
-      <p>Los botones de 2027 usan solo el cambio de <b>cantidad</b> en la cosecha siguiente, medido en todo el país desde 1959: +11 % con Niño fuerte, +7 % con Niño débil, 0 % en año normal y −9 % con La Niña. La diferencia entre Niño fuerte y año normal puede ser casualidad.</p>
-      <p><b>No incluyen</b> la calidad del grano, la broca ni la posible caída de 2028. Tampoco distinguen zonas: en un municipio bajo o seco, la cosecha podría bajar aunque el mapa muestre una subida.</p>
+      <p>El pronóstico de 2027 usa solo el cambio de <b>cantidad</b> en la cosecha siguiente, medido en todo el país desde 1959: +11 % con Niño fuerte, +7 % con Niño débil, 0 % en año normal y −9 % con La Niña. La diferencia entre Niño fuerte y año normal puede ser casualidad.</p>
+      <p><b>No incluye</b> la calidad del grano, la broca ni la posible caída de 2028. Tampoco distingue zonas: en un municipio bajo o seco, la cosecha podría bajar aunque el mapa muestre una subida.</p>
     </div>
   </section>
 
@@ -153,7 +153,7 @@
 </div>
 <footer><p>Proyecto independiente, sin vínculo con las entidades que publican los datos.</p><a href="#inicio">Volver al mapa</a></footer>
 <script src="lib/leaflet.js"></script>
-<script src="datos.js?v=20261229"></script>
-<script src="app.js?v=20261229"></script>
+<script src="datos.js?v=20261229b"></script>
+<script src="app.js?v=20261229b"></script>
 </body>
 </html>
