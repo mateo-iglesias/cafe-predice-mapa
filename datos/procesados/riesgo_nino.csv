@@ -1,0 +1,637 @@
+codigo,municipio,departamento,alt,meses_secos,riesgo
+05001,Medellín,Antioquia,1737.0,1,menor
+05002,Abejorral,Antioquia,1558.0,1,menor
+05004,Abriaquí,Antioquia,1910.0,1,menor
+05021,Alejandría,Antioquia,1548.0,0,menor
+05030,Amagá,Antioquia,1523.0,0,menor
+05031,Amalfi,Antioquia,1357.0,1,medio
+05034,Andes,Antioquia,1691.0,0,menor
+05036,Angelópolis,Antioquia,1637.0,0,menor
+05038,Angostura,Antioquia,1733.0,2,menor
+05040,Anorí,Antioquia,1298.0,1,medio
+05042,Santa Fé de Antioquia,Antioquia,1456.0,4,medio
+05044,Anzá,Antioquia,1490.0,2,medio
+05055,Argelia,Antioquia,1490.0,0,medio
+05059,Armenia,Antioquia,1262.0,1,medio
+05079,Barbosa,Antioquia,1630.0,1,menor
+05088,Bello,Antioquia,1676.0,3,medio
+05091,Betania,Antioquia,1516.0,0,menor
+05093,Betulia,Antioquia,1583.0,1,menor
+05101,Ciudad Bolívar,Antioquia,1490.0,0,medio
+05107,Briceño,Antioquia,1423.0,1,medio
+05113,Buriticá,Antioquia,1530.0,2,menor
+05125,Caicedo,Antioquia,1819.0,3,medio
+05129,Caldas,Antioquia,1920.0,0,menor
+05134,Campamento,Antioquia,1399.0,1,medio
+05138,Cañasgordas,Antioquia,1558.0,2,menor
+05142,Caracolí,Antioquia,929.0,1,medio
+05145,Caramanta,Antioquia,1545.0,0,menor
+05148,El Carmen de Viboral,Antioquia,1607.0,0,menor
+05150,Carolina,Antioquia,1922.0,2,menor
+05190,Cisneros,Antioquia,1387.0,0,medio
+05197,Cocorná,Antioquia,1374.0,0,medio
+05206,Concepción,Antioquia,1912.0,0,menor
+05209,Concordia,Antioquia,1520.0,1,menor
+05212,Copacabana,Antioquia,1713.0,2,menor
+05234,Dabeiba,Antioquia,1389.0,0,medio
+05237,Donmatías,Antioquia,1572.0,1,menor
+05240,Ebéjico,Antioquia,1388.0,2,medio
+05266,Envigado,Antioquia,1770.0,1,menor
+05282,Fredonia,Antioquia,1467.0,0,medio
+05284,Frontino,Antioquia,1479.0,0,medio
+05306,Giraldo,Antioquia,1732.0,2,menor
+05308,Girardota,Antioquia,1635.0,2,menor
+05310,Gómez Plata,Antioquia,1491.0,1,medio
+05313,Granada,Antioquia,1697.0,0,menor
+05315,Guadalupe,Antioquia,1628.0,2,menor
+05321,Guatapé,Antioquia,1906.0,0,menor
+05347,Heliconia,Antioquia,1557.0,0,menor
+05353,Hispania,Antioquia,1207.0,0,medio
+05360,Itagüí,Antioquia,1653.0,1,menor
+05361,Ituango,Antioquia,1472.0,2,medio
+05364,Jardín,Antioquia,1819.0,0,menor
+05368,Jericó,Antioquia,1749.0,0,menor
+05376,La Ceja,Antioquia,1858.0,0,menor
+05380,La Estrella,Antioquia,1848.0,0,menor
+05411,Liborina,Antioquia,1530.0,2,menor
+05425,Maceo,Antioquia,977.0,2,medio
+05440,Marinilla,Antioquia,2054.0,0,menor
+05467,Montebello,Antioquia,1583.0,1,menor
+05483,Nariño,Antioquia,1467.0,0,medio
+05501,Olaya,Antioquia,1495.0,4,medio
+05541,Peñol,Antioquia,1944.0,0,menor
+05543,Peque,Antioquia,1594.0,2,menor
+05576,Pueblorrico,Antioquia,1602.0,0,menor
+05604,Remedios,Antioquia,959.0,2,medio
+05607,Retiro,Antioquia,1990.0,0,menor
+05628,Sabanalarga,Antioquia,1445.0,2,medio
+05631,Sabaneta,Antioquia,1770.0,1,menor
+05642,Salgar,Antioquia,1627.0,0,menor
+05647,San Andrés de Cuerquía,Antioquia,1596.0,2,menor
+05649,San Carlos,Antioquia,1194.0,0,medio
+05652,San Francisco,Antioquia,1114.0,0,medio
+05656,San Jerónimo,Antioquia,1409.0,2,medio
+05660,San Luis,Antioquia,1209.0,0,medio
+05667,San Rafael,Antioquia,1252.0,0,medio
+05670,San Roque,Antioquia,1213.0,0,medio
+05674,San Vicente Ferrer,Antioquia,2029.0,0,menor
+05679,Santa Bárbara,Antioquia,1429.0,2,medio
+05686,Santa Rosa de Osos,Antioquia,1621.0,1,menor
+05690,Santo Domingo,Antioquia,1700.0,0,menor
+05756,Sonsón,Antioquia,1451.0,0,medio
+05761,Sopetrán,Antioquia,1520.0,2,menor
+05789,Támesis,Antioquia,1441.0,0,medio
+05792,Tarso,Antioquia,1323.0,0,medio
+05809,Titiribí,Antioquia,1360.0,0,medio
+05819,Toledo,Antioquia,1453.0,3,medio
+05842,Uramita,Antioquia,1389.0,2,medio
+05847,Urrao,Antioquia,1570.0,0,menor
+05854,Valdivia,Antioquia,1392.0,0,medio
+05856,Valparaíso,Antioquia,1280.0,0,medio
+05858,Vegachí,Antioquia,1121.0,3,mayor
+05861,Venecia,Antioquia,1316.0,0,medio
+05885,Yalí,Antioquia,1086.0,3,mayor
+05887,Yarumal,Antioquia,1631.0,1,menor
+05890,Yolombó,Antioquia,1267.0,1,medio
+13473,Morales,Bolívar,1258.0,4,medio
+13654,San Jacinto,Bolívar,269.0,4,mayor
+13688,Santa Rosa del Sur,Bolívar,1190.0,3,medio
+15022,Almeida,Boyacá,1720.0,3,medio
+15047,Aquitania,Boyacá,1790.0,3,medio
+15090,Berbeo,Boyacá,1438.0,4,medio
+15106,Briceño,Boyacá,1630.0,2,menor
+15109,Buenavista,Boyacá,1652.0,3,medio
+15135,Campohermoso,Boyacá,1398.0,3,medio
+15172,Chinavita,Boyacá,1881.0,4,medio
+15183,Chita,Boyacá,1730.0,4,medio
+15185,Chitaraque,Boyacá,1775.0,0,menor
+15212,Coper,Boyacá,1431.0,1,medio
+15223,Cubará,Boyacá,1474.0,0,medio
+15236,Chivor,Boyacá,1680.0,3,medio
+15299,Garagoa,Boyacá,1779.0,4,medio
+15317,Guacamayas,Boyacá,1967.0,4,medio
+15322,Guateque,Boyacá,1727.0,5,medio
+15325,Guayatá,Boyacá,1779.0,5,medio
+15377,Labranzagrande,Boyacá,1551.0,3,medio
+15380,La Capilla,Boyacá,1928.0,6,medio
+15401,La Victoria,Boyacá,1467.0,0,medio
+15425,Macanal,Boyacá,1681.0,3,medio
+15442,Maripí,Boyacá,1318.0,0,medio
+15455,Miraflores,Boyacá,1664.0,3,medio
+15464,Mongua,Boyacá,1848.0,4,medio
+15469,Moniquirá,Boyacá,1832.0,1,menor
+15480,Muzo,Boyacá,1199.0,0,medio
+15507,Otanche,Boyacá,1141.0,0,medio
+15511,Pachavita,Boyacá,1782.0,4,medio
+15514,Páez,Boyacá,1431.0,3,medio
+15518,Pajarito,Boyacá,1547.0,3,medio
+15531,Pauna,Boyacá,1328.0,0,medio
+15533,Paya,Boyacá,1339.0,3,medio
+15550,Pisba,Boyacá,1680.0,4,medio
+15572,Puerto Boyacá,Boyacá,1053.0,0,medio
+15580,Quípama,Boyacá,1249.0,0,medio
+15621,Rondón,Boyacá,1897.0,3,medio
+15660,San Eduardo,Boyacá,1762.0,3,medio
+15664,San José de Pare,Boyacá,1704.0,1,menor
+15667,San Luis de Gaceno,Boyacá,1150.0,2,medio
+15673,San Mateo,Boyacá,1797.0,4,medio
+15681,San Pablo de Borbur,Boyacá,1182.0,0,medio
+15686,Santana,Boyacá,1508.0,1,menor
+15690,Santa María,Boyacá,1343.0,2,medio
+15696,Santa Sofía,Boyacá,2032.0,2,menor
+15761,Somondoco,Boyacá,1708.0,5,medio
+15778,Sutatenza,Boyacá,1717.0,5,medio
+15798,Tenza,Boyacá,1719.0,5,medio
+15816,Togüí,Boyacá,1840.0,0,menor
+15832,Tununguá,Boyacá,1237.0,0,medio
+15842,Úmbita,Boyacá,2004.0,4,medio
+15897,Zetaquira,Boyacá,1717.0,4,medio
+17001,Manizales,Caldas,1442.0,0,medio
+17013,Aguadas,Caldas,1385.0,0,medio
+17042,Anserma,Caldas,1364.0,0,medio
+17050,Aranzazu,Caldas,1844.0,0,menor
+17088,Belalcázar,Caldas,1198.0,0,medio
+17174,Chinchiná,Caldas,1316.0,0,medio
+17272,Filadelfia,Caldas,1280.0,0,medio
+17388,La Merced,Caldas,1414.0,0,medio
+17433,Manzanares,Caldas,1742.0,0,menor
+17442,Marmato,Caldas,1454.0,0,medio
+17444,Marquetalia,Caldas,1377.0,0,medio
+17446,Marulanda,Caldas,1929.0,0,menor
+17486,Neira,Caldas,1458.0,0,medio
+17513,Pácora,Caldas,1548.0,0,menor
+17524,Palestina,Caldas,1212.0,0,medio
+17541,Pensilvania,Caldas,1605.0,0,menor
+17614,Riosucio,Caldas,1614.0,0,menor
+17616,Risaralda,Caldas,1253.0,0,medio
+17653,Salamina,Caldas,1709.0,1,menor
+17662,Samaná,Caldas,1288.0,0,medio
+17665,San José,Caldas,1251.0,0,medio
+17777,Supía,Caldas,1435.0,0,medio
+17867,Victoria,Caldas,1011.0,0,medio
+17873,Villamaría,Caldas,1850.0,0,menor
+17877,Viterbo,Caldas,1035.0,0,medio
+18001,Florencia,Caquetá,1460.0,1,menor
+18094,Belén de Los Andaquíes,Caquetá,1381.0,0,menor
+18247,El Doncello,Caquetá,1470.0,1,menor
+18256,El Paujíl,Caquetá,1533.0,1,menor
+18410,La Montañita,Caquetá,1131.0,0,medio
+18592,Puerto Rico,Caquetá,1422.0,1,menor
+18753,San Vicente del Caguán,Caquetá,1469.0,1,menor
+19001,Popayán,Cauca,1755.0,3,medio
+19022,Almaguer,Cauca,1675.0,4,medio
+19050,Argelia,Cauca,1594.0,0,menor
+19075,Balboa,Cauca,1511.0,4,medio
+19100,Bolívar,Cauca,1468.0,4,medio
+19110,Buenos Aires,Cauca,1351.0,0,medio
+19130,Cajibío,Cauca,1683.0,1,menor
+19137,Caldono,Cauca,1720.0,3,medio
+19142,Caloto,Cauca,1357.0,4,medio
+19212,Corinto,Cauca,1425.0,4,medio
+19256,El Tambo,Cauca,1468.0,0,medio
+19290,Florencia,Cauca,1518.0,4,medio
+19355,Inzá,Cauca,1751.0,1,menor
+19364,Jambaló,Cauca,1839.0,4,medio
+19392,La Sierra,Cauca,1409.0,3,medio
+19397,La Vega,Cauca,1628.0,4,medio
+19450,Mercaderes,Cauca,1122.0,4,mayor
+19455,Miranda,Cauca,1183.0,4,mayor
+19473,Morales,Cauca,1619.0,0,menor
+19517,Páez,Cauca,1659.0,3,medio
+19532,Patía,Cauca,1288.0,3,mayor
+19548,Piendamó - Tunía,Cauca,1682.0,2,menor
+19585,Puracé,Cauca,1998.0,0,menor
+19622,Rosas,Cauca,1454.0,4,medio
+19693,San Sebastián,Cauca,1886.0,4,medio
+19698,Santander de Quilichao,Cauca,1268.0,2,medio
+19701,Santa Rosa,Cauca,1557.0,0,menor
+19743,Silvia,Cauca,2011.0,4,medio
+19760,Sotará Paispamba,Cauca,1923.0,4,medio
+19780,Suárez,Cauca,1558.0,0,menor
+19785,Sucre,Cauca,1392.0,4,medio
+19807,Timbío,Cauca,1698.0,3,medio
+19821,Toribío,Cauca,1815.0,4,medio
+19824,Totoró,Cauca,1909.0,4,medio
+20001,Valledupar,Cesar,1377.0,4,medio
+20011,Aguachica,Cesar,1292.0,4,medio
+20013,Agustín Codazzi,Cesar,1477.0,4,medio
+20045,Becerril,Cesar,1463.0,4,medio
+20175,Chimichagua,Cesar,1252.0,4,medio
+20178,Chiriguaná,Cesar,1386.0,3,medio
+20228,Curumaní,Cesar,1325.0,4,medio
+20238,El Copey,Cesar,1131.0,4,medio
+20310,González,Cesar,1383.0,4,medio
+20383,La Gloria,Cesar,1237.0,4,medio
+20400,La Jagua de Ibirico,Cesar,1400.0,3,medio
+20443,Manaure Balcón del Cesar,Cesar,1527.0,4,medio
+20517,Pailitas,Cesar,1435.0,4,medio
+20550,Pelaya,Cesar,1476.0,4,medio
+20570,Pueblo Bello,Cesar,1380.0,4,medio
+20614,Río de Oro,Cesar,1300.0,4,medio
+20621,La Paz,Cesar,1490.0,4,medio
+20710,San Alberto,Cesar,1461.0,2,menor
+20770,San Martín,Cesar,1301.0,3,medio
+25001,Agua de Dios,Cundinamarca,982.0,3,mayor
+25019,Albán,Cundinamarca,1732.0,4,medio
+25035,Anapoima,Cundinamarca,1028.0,4,mayor
+25040,Anolaima,Cundinamarca,1576.0,4,medio
+25053,Arbeláez,Cundinamarca,1451.0,4,medio
+25086,Beltrán,Cundinamarca,1102.0,3,mayor
+25095,Bituima,Cundinamarca,1474.0,4,medio
+25120,Cabrera,Cundinamarca,1960.0,4,medio
+25123,Cachipay,Cundinamarca,1397.0,3,medio
+25148,Caparrapí,Cundinamarca,1176.0,2,medio
+25151,Cáqueza,Cundinamarca,1784.0,7,medio
+25168,Chaguaní,Cundinamarca,1316.0,3,medio
+25181,Choachí,Cundinamarca,1901.0,7,medio
+25245,El Colegio,Cundinamarca,1411.0,3,medio
+25258,El Peñón,Cundinamarca,1317.0,2,medio
+25279,Fómeque,Cundinamarca,1846.0,7,medio
+25281,Fosca,Cundinamarca,1846.0,5,medio
+25290,Fusagasugá,Cundinamarca,1549.0,4,medio
+25293,Gachalá,Cundinamarca,1814.0,2,menor
+25297,Gachetá,Cundinamarca,1916.0,4,medio
+25299,Gama,Cundinamarca,1900.0,3,medio
+25320,Guaduas,Cundinamarca,1254.0,3,mayor
+25328,Guayabal de Síquima,Cundinamarca,1562.0,4,medio
+25335,Guayabetal,Cundinamarca,1578.0,1,menor
+25339,Gutiérrez,Cundinamarca,1830.0,3,medio
+25368,Jerusalén,Cundinamarca,1077.0,3,mayor
+25372,Junín,Cundinamarca,1954.0,3,medio
+25386,La Mesa,Cundinamarca,1195.0,4,mayor
+25394,La Palma,Cundinamarca,1352.0,1,medio
+25398,La Peña,Cundinamarca,1199.0,2,medio
+25402,La Vega,Cundinamarca,1421.0,3,medio
+25426,Machetá,Cundinamarca,1966.0,5,medio
+25436,Manta,Cundinamarca,1827.0,4,medio
+25438,Medina,Cundinamarca,1481.0,1,medio
+25488,Nilo,Cundinamarca,1249.0,4,mayor
+25489,Nimaima,Cundinamarca,1194.0,3,mayor
+25491,Nocaima,Cundinamarca,1176.0,3,mayor
+25506,Venecia,Cundinamarca,1743.0,3,medio
+25513,Pacho,Cundinamarca,1648.0,3,medio
+25518,Paime,Cundinamarca,1304.0,0,medio
+25524,Pandi,Cundinamarca,1412.0,4,medio
+25530,Paratebueno,Cundinamarca,1006.0,2,medio
+25535,Pasca,Cundinamarca,2012.0,4,medio
+25580,Pulí,Cundinamarca,1172.0,3,mayor
+25592,Quebradanegra,Cundinamarca,1289.0,3,mayor
+25594,Quetame,Cundinamarca,1735.0,3,medio
+25596,Quipile,Cundinamarca,1437.0,3,medio
+25599,Apulo,Cundinamarca,1073.0,4,mayor
+25645,San Antonio del Tequendama,Cundinamarca,1616.0,4,medio
+25649,San Bernardo,Cundinamarca,1785.0,4,medio
+25653,San Cayetano,Cundinamarca,1769.0,2,menor
+25658,San Francisco,Cundinamarca,1773.0,4,medio
+25662,San Juan de Rioseco,Cundinamarca,1318.0,3,medio
+25718,Sasaima,Cundinamarca,1417.0,3,medio
+25743,Silvania,Cundinamarca,1805.0,4,medio
+25777,Supatá,Cundinamarca,1742.0,3,medio
+25797,Tena,Cundinamarca,1469.0,4,medio
+25805,Tibacuy,Cundinamarca,1395.0,4,medio
+25807,Tibirita,Cundinamarca,1859.0,6,medio
+25815,Tocaima,Cundinamarca,1053.0,4,mayor
+25823,Topaipí,Cundinamarca,1290.0,0,medio
+25839,Ubalá,Cundinamarca,1628.0,1,menor
+25841,Ubaque,Cundinamarca,1831.0,7,medio
+25862,Vergara,Cundinamarca,1367.0,3,medio
+25867,Vianí,Cundinamarca,1601.0,4,medio
+25871,Villagómez,Cundinamarca,1686.0,2,menor
+25875,Villeta,Cundinamarca,1195.0,3,mayor
+25878,Viotá,Cundinamarca,1419.0,4,medio
+25885,Yacopí,Cundinamarca,1220.0,0,medio
+25898,Zipacón,Cundinamarca,1762.0,3,medio
+27245,El Carmen de Atrato,Chocó,1495.0,0,medio
+41001,Neiva,Huila,1453.0,4,medio
+41006,Acevedo,Huila,1604.0,1,menor
+41013,Agrado,Huila,1259.0,4,mayor
+41016,Aipe,Huila,1207.0,3,mayor
+41020,Algeciras,Huila,1599.0,4,medio
+41026,Altamira,Huila,1085.0,4,mayor
+41078,Baraya,Huila,1545.0,4,medio
+41132,Campoalegre,Huila,1378.0,4,medio
+41206,Colombia,Huila,1579.0,2,menor
+41244,Elías,Huila,1270.0,2,medio
+41298,Garzón,Huila,1469.0,3,medio
+41306,Gigante,Huila,1349.0,4,medio
+41319,Guadalupe,Huila,1453.0,1,medio
+41349,Hobo,Huila,1333.0,4,medio
+41357,Íquira,Huila,1528.0,4,medio
+41359,Isnos,Huila,1740.0,1,menor
+41378,La Argentina,Huila,1861.0,2,menor
+41396,La Plata,Huila,1648.0,2,menor
+41483,Nátaga,Huila,1559.0,4,medio
+41503,Oporapa,Huila,1723.0,2,menor
+41518,Paicol,Huila,1266.0,4,mayor
+41524,Palermo,Huila,1311.0,4,medio
+41530,Palestina,Huila,1758.0,1,menor
+41548,Pital,Huila,1444.0,4,medio
+41551,Pitalito,Huila,1516.0,1,menor
+41615,Rivera,Huila,1506.0,4,medio
+41660,Saladoblanco,Huila,1683.0,0,menor
+41668,San Agustín,Huila,1836.0,0,menor
+41676,Santa María,Huila,1613.0,3,medio
+41770,Suaza,Huila,1447.0,2,medio
+41791,Tarqui,Huila,1297.0,4,mayor
+41797,Tesalia,Huila,1162.0,4,mayor
+41799,Tello,Huila,1392.0,4,medio
+41801,Teruel,Huila,1348.0,4,medio
+41807,Timaná,Huila,1396.0,2,medio
+44001,Riohacha,La Guajira,1372.0,4,medio
+44078,Barrancas,La Guajira,1169.0,4,medio
+44090,Dibulla,La Guajira,1468.0,3,medio
+44110,El Molino,La Guajira,1381.0,4,medio
+44279,Fonseca,La Guajira,1272.0,4,medio
+44378,Hatonuevo,La Guajira,959.0,5,mayor
+44420,La Jagua del Pilar,La Guajira,1577.0,4,medio
+44650,San Juan del Cesar,La Guajira,1298.0,4,medio
+44855,Urumita,La Guajira,1480.0,4,medio
+44874,Villanueva,La Guajira,1445.0,4,medio
+47001,Santa Marta,Magdalena,1409.0,3,medio
+47053,Aracataca,Magdalena,1437.0,4,medio
+47189,Ciénaga,Magdalena,1433.0,4,medio
+47288,Fundación,Magdalena,1401.0,4,medio
+50001,Villavicencio,Meta,1292.0,1,menor
+50006,Acacías,Meta,1459.0,1,menor
+50223,Cubarral,Meta,1538.0,0,menor
+50226,Cumaral,Meta,1211.0,0,menor
+50251,El Castillo,Meta,1418.0,1,menor
+50270,El Dorado,Meta,1117.0,0,medio
+50330,Mesetas,Meta,1252.0,1,menor
+50370,Uribe,Meta,1471.0,2,menor
+50400,Lejanías,Meta,1536.0,1,menor
+50606,Restrepo,Meta,1558.0,1,menor
+50683,San Juan de Arama,Meta,990.0,1,medio
+50686,San Juanito,Meta,1794.0,3,medio
+50711,Vistahermosa,Meta,1088.0,3,mayor
+52001,Pasto,Nariño,1956.0,0,menor
+52019,Albán,Nariño,1817.0,4,medio
+52036,Ancuya,Nariño,1625.0,4,medio
+52051,Arboleda,Nariño,1695.0,4,medio
+52083,Belén,Nariño,1977.0,4,medio
+52110,Buesaco,Nariño,1737.0,4,medio
+52203,Colón,Nariño,1808.0,4,medio
+52207,Consacá,Nariño,1707.0,4,medio
+52227,Cumbal,Nariño,1721.0,0,menor
+52233,Cumbitara,Nariño,1443.0,4,medio
+52240,Chachagüí,Nariño,1658.0,4,medio
+52254,El Peñol,Nariño,1277.0,4,mayor
+52256,El Rosario,Nariño,1396.0,4,medio
+52258,El Tablón de Gómez,Nariño,1849.0,4,medio
+52260,El Tambo,Nariño,1581.0,4,medio
+52287,Funes,Nariño,1866.0,0,menor
+52320,Guaitarilla,Nariño,1805.0,4,medio
+52352,Iles,Nariño,1976.0,4,medio
+52354,Imués,Nariño,1908.0,4,medio
+52378,La Cruz,Nariño,2028.0,4,medio
+52381,La Florida,Nariño,1748.0,4,medio
+52385,La Llanada,Nariño,1471.0,2,medio
+52399,La Unión,Nariño,1527.0,4,medio
+52405,Leiva,Nariño,1402.0,4,medio
+52411,Linares,Nariño,1493.0,4,medio
+52418,Los Andes,Nariño,1432.0,3,medio
+52435,Mallama,Nariño,1725.0,0,menor
+52540,Policarpa,Nariño,1337.0,4,medio
+52565,Providencia,Nariño,1860.0,4,medio
+52612,Ricaurte,Nariño,1461.0,0,medio
+52678,Samaniego,Nariño,1574.0,2,menor
+52683,Sandoná,Nariño,1527.0,4,medio
+52685,San Bernardo,Nariño,1995.0,4,medio
+52687,San Lorenzo,Nariño,1571.0,4,medio
+52693,San Pablo,Nariño,1857.0,4,medio
+52694,San Pedro de Cartago,Nariño,1949.0,4,medio
+52699,Santacruz,Nariño,1590.0,1,menor
+52786,Taminango,Nariño,1317.0,4,medio
+52788,Tangua,Nariño,1990.0,4,medio
+52838,Túquerres,Nariño,1945.0,4,medio
+52885,Yacuanquer,Nariño,1852.0,4,medio
+54001,San José de Cúcuta,Norte de Santander,1082.0,3,mayor
+54003,Ábrego,Norte de Santander,1653.0,4,medio
+54051,Arboledas,Norte de Santander,1540.0,2,menor
+54099,Bochalema,Norte de Santander,1432.0,3,medio
+54109,Bucarasica,Norte de Santander,1625.0,2,menor
+54125,Cácota,Norte de Santander,1960.0,8,medio
+54128,Cáchira,Norte de Santander,1543.0,3,medio
+54172,Chinácota,Norte de Santander,1453.0,4,medio
+54174,Chitagá,Norte de Santander,1687.0,1,menor
+54206,Convención,Norte de Santander,1236.0,3,mayor
+54223,Cucutilla,Norte de Santander,1640.0,2,menor
+54239,Durania,Norte de Santander,1284.0,3,mayor
+54245,El Carmen,Norte de Santander,1310.0,4,medio
+54250,El Tarra,Norte de Santander,1071.0,0,medio
+54261,El Zulia,Norte de Santander,1257.0,3,mayor
+54313,Gramalote,Norte de Santander,1508.0,3,medio
+54344,Hacarí,Norte de Santander,1348.0,3,medio
+54347,Herrán,Norte de Santander,1920.0,4,medio
+54377,Labateca,Norte de Santander,1723.0,5,medio
+54385,La Esperanza,Norte de Santander,1469.0,2,medio
+54398,La Playa,Norte de Santander,1567.0,4,medio
+54405,Los Patios,Norte de Santander,1270.0,4,mayor
+54418,Lourdes,Norte de Santander,1457.0,3,medio
+54498,Ocaña,Norte de Santander,1434.0,4,medio
+54518,Pamplona,Norte de Santander,1964.0,4,medio
+54520,Pamplonita,Norte de Santander,1700.0,4,medio
+54599,Ragonvalia,Norte de Santander,1741.0,4,medio
+54660,Salazar,Norte de Santander,1485.0,2,medio
+54670,San Calixto,Norte de Santander,1323.0,3,medio
+54673,San Cayetano,Norte de Santander,1161.0,4,mayor
+54680,Santiago,Norte de Santander,1285.0,3,mayor
+54720,Sardinata,Norte de Santander,1300.0,1,medio
+54800,Teorama,Norte de Santander,1198.0,2,medio
+54810,Tibú,Norte de Santander,1125.0,0,medio
+54820,Toledo,Norte de Santander,1524.0,0,menor
+54871,Villa Caro,Norte de Santander,1767.0,4,medio
+54874,Villa del Rosario,Norte de Santander,1294.0,4,mayor
+63001,Armenia,Quindío,1295.0,2,medio
+63130,Calarcá,Quindío,1475.0,2,medio
+63190,Circasia,Quindío,1624.0,2,menor
+63212,Córdoba,Quindío,1617.0,2,menor
+63272,Filandia,Quindío,1707.0,0,menor
+63302,Génova,Quindío,1750.0,1,menor
+63401,La Tebaida,Quindío,1135.0,1,medio
+63470,Montenegro,Quindío,1190.0,1,medio
+63548,Pijao,Quindío,1673.0,2,menor
+63594,Quimbaya,Quindío,1229.0,1,medio
+63690,Salento,Quindío,1870.0,2,menor
+66001,Pereira,Risaralda,1305.0,0,medio
+66045,Apía,Risaralda,1714.0,0,menor
+66075,Balboa,Risaralda,1163.0,0,medio
+66088,Belén de Umbría,Risaralda,1475.0,0,medio
+66170,Dosquebradas,Risaralda,1630.0,0,menor
+66318,Guática,Risaralda,1811.0,0,menor
+66383,La Celia,Risaralda,1538.0,0,menor
+66400,La Virginia,Risaralda,997.0,0,medio
+66440,Marsella,Risaralda,1323.0,0,medio
+66456,Mistrató,Risaralda,1499.0,0,medio
+66572,Pueblo Rico,Risaralda,1488.0,0,medio
+66594,Quinchía,Risaralda,1540.0,0,menor
+66682,Santa Rosa de Cabal,Risaralda,1765.0,0,menor
+66687,Santuario,Risaralda,1440.0,0,medio
+68001,Bucaramanga,Santander,1264.0,3,mayor
+68013,Aguada,Santander,1719.0,0,menor
+68020,Albania,Santander,1789.0,0,menor
+68051,Aratoca,Santander,1500.0,4,medio
+68077,Barbosa,Santander,1740.0,3,medio
+68079,Barichara,Santander,1339.0,4,medio
+68092,Betulia,Santander,1399.0,3,medio
+68101,Bolívar,Santander,1436.0,0,medio
+68121,Cabrera,Santander,1102.0,3,mayor
+68147,Capitanejo,Santander,1523.0,5,medio
+68160,Cepitá,Santander,1407.0,4,medio
+68167,Charalá,Santander,1672.0,0,menor
+68169,Charta,Santander,1693.0,3,medio
+68176,Chima,Santander,1433.0,0,medio
+68179,Chipatá,Santander,1740.0,2,menor
+68209,Confines,Santander,1653.0,1,menor
+68211,Contratación,Santander,1603.0,0,menor
+68217,Coromoro,Santander,1794.0,0,menor
+68229,Curití,Santander,1667.0,4,medio
+68235,El Carmen de Chucurí,Santander,1428.0,1,medio
+68245,El Guacamayo,Santander,1633.0,0,menor
+68255,El Playón,Santander,1394.0,2,medio
+68264,Encino,Santander,1783.0,0,menor
+68266,Enciso,Santander,1671.0,4,medio
+68271,Florián,Santander,1571.0,0,menor
+68276,Floridablanca,Santander,1392.0,2,medio
+68296,Galán,Santander,1519.0,3,medio
+68298,Gámbita,Santander,1905.0,0,menor
+68307,Girón,Santander,1158.0,3,mayor
+68318,Guaca,Santander,1888.0,3,medio
+68320,Guadalupe,Santander,1370.0,0,medio
+68322,Guapotá,Santander,1285.0,0,medio
+68324,Guavatá,Santander,1875.0,1,menor
+68327,Güepsa,Santander,1467.0,2,medio
+68344,Hato,Santander,1578.0,3,medio
+68368,Jesús María,Santander,1890.0,1,menor
+68370,Jordán,Santander,1220.0,4,mayor
+68377,La Belleza,Santander,1341.0,0,medio
+68385,Landázuri,Santander,1174.0,0,medio
+68397,La Paz,Santander,1582.0,0,menor
+68406,Lebrija,Santander,1062.0,3,mayor
+68418,Los Santos,Santander,1357.0,4,medio
+68432,Málaga,Santander,1870.0,3,medio
+68444,Matanza,Santander,1705.0,3,medio
+68464,Mogotes,Santander,1745.0,3,medio
+68468,Molagavita,Santander,1522.0,3,medio
+68498,Ocamonte,Santander,1595.0,1,menor
+68500,Oiba,Santander,1671.0,0,menor
+68502,Onzaga,Santander,1812.0,3,medio
+68524,Palmas del Socorro,Santander,1328.0,1,medio
+68533,Páramo,Santander,1567.0,3,medio
+68547,Piedecuesta,Santander,1434.0,3,medio
+68549,Pinchote,Santander,1459.0,3,medio
+68572,Puente Nacional,Santander,1825.0,1,menor
+68615,Rionegro,Santander,1216.0,2,medio
+68669,San Andrés,Santander,1699.0,3,medio
+68673,San Benito,Santander,1279.0,1,medio
+68679,San Gil,Santander,1487.0,3,medio
+68682,San Joaquín,Santander,1698.0,3,medio
+68684,San José de Miranda,Santander,1561.0,4,medio
+68686,San Miguel,Santander,1802.0,4,medio
+68689,San Vicente de Chucurí,Santander,1359.0,2,medio
+68705,Santa Bárbara,Santander,1755.0,4,medio
+68720,Santa Helena del Opón,Santander,1330.0,0,medio
+68745,Simacota,Santander,1488.0,1,medio
+68755,Socorro,Santander,1434.0,2,medio
+68770,Suaita,Santander,1664.0,0,menor
+68773,Sucre,Santander,1347.0,1,medio
+68780,Suratá,Santander,1838.0,4,medio
+68820,Tona,Santander,1767.0,3,medio
+68855,Valle de San José,Santander,1565.0,3,medio
+68861,Vélez,Santander,1544.0,1,menor
+68872,Villanueva,Santander,1436.0,4,medio
+68895,Zapatoca,Santander,1530.0,3,medio
+70230,Chalán,Sucre,344.0,4,mayor
+73001,Ibagué,Tolima,1473.0,1,medio
+73024,Alpujarra,Tolima,1288.0,4,mayor
+73026,Alvarado,Tolima,1166.0,1,medio
+73043,Anzoátegui,Tolima,1591.0,1,menor
+73055,Armero,Tolima,1082.0,1,medio
+73067,Ataco,Tolima,1300.0,2,medio
+73124,Cajamarca,Tolima,1893.0,3,medio
+73152,Casabianca,Tolima,1713.0,0,menor
+73168,Chaparral,Tolima,1371.0,2,medio
+73217,Coyaima,Tolima,1007.0,3,mayor
+73226,Cunday,Tolima,1239.0,2,medio
+73236,Dolores,Tolima,1413.0,4,medio
+73270,Falan,Tolima,1158.0,0,medio
+73283,Fresno,Tolima,1447.0,0,medio
+73347,Herveo,Tolima,1855.0,0,menor
+73352,Icononzo,Tolima,1495.0,4,medio
+73408,Lérida,Tolima,1072.0,1,medio
+73411,Líbano,Tolima,1448.0,0,medio
+73443,San Sebastián de Mariquita,Tolima,1056.0,0,medio
+73449,Melgar,Tolima,1136.0,3,mayor
+73461,Murillo,Tolima,1920.0,2,menor
+73483,Natagaima,Tolima,1169.0,4,mayor
+73504,Ortega,Tolima,1427.0,2,medio
+73520,Palocabildo,Tolima,1350.0,0,medio
+73555,Planadas,Tolima,1678.0,2,menor
+73563,Prado,Tolima,1141.0,3,mayor
+73585,Purificación,Tolima,1141.0,2,medio
+73616,Rioblanco,Tolima,1591.0,1,menor
+73622,Roncesvalles,Tolima,1778.0,1,menor
+73624,Rovira,Tolima,1424.0,1,medio
+73675,San Antonio,Tolima,1690.0,1,menor
+73678,San Luis,Tolima,1177.0,2,medio
+73686,Santa Isabel,Tolima,1677.0,1,menor
+73770,Suárez,Tolima,960.0,2,medio
+73854,Valle de San Juan,Tolima,1197.0,2,medio
+73861,Venadillo,Tolima,1245.0,2,medio
+73870,Villahermosa,Tolima,1700.0,0,menor
+73873,Villarrica,Tolima,1558.0,2,menor
+76001,Santiago de Cali,Valle del Cauca,1278.0,2,medio
+76020,Alcalá,Valle del Cauca,1250.0,0,medio
+76036,Andalucía,Valle del Cauca,1047.0,2,medio
+76041,Ansermanuevo,Valle del Cauca,1274.0,1,medio
+76054,Argelia,Valle del Cauca,1585.0,2,menor
+76100,Bolívar,Valle del Cauca,1505.0,2,menor
+76111,Guadalajara de Buga,Valle del Cauca,1247.0,3,mayor
+76113,Bugalagrande,Valle del Cauca,1121.0,3,mayor
+76122,Caicedonia,Valle del Cauca,1390.0,2,medio
+76126,Calima,Valle del Cauca,1566.0,0,menor
+76147,Cartago,Valle del Cauca,1003.0,1,medio
+76233,Dagua,Valle del Cauca,1457.0,0,medio
+76243,El Águila,Valle del Cauca,1639.0,0,menor
+76246,El Cairo,Valle del Cauca,1717.0,2,menor
+76248,El Cerrito,Valle del Cauca,1149.0,3,mayor
+76250,El Dovio,Valle del Cauca,1512.0,3,medio
+76275,Florida,Valle del Cauca,1299.0,4,mayor
+76306,Ginebra,Valle del Cauca,1362.0,3,medio
+76318,Guacarí,Valle del Cauca,1141.0,3,mayor
+76364,Jamundí,Valle del Cauca,1220.0,1,medio
+76377,La Cumbre,Valle del Cauca,1464.0,4,medio
+76400,La Unión,Valle del Cauca,1172.0,3,mayor
+76403,La Victoria,Valle del Cauca,1037.0,2,medio
+76497,Obando,Valle del Cauca,1054.0,1,medio
+76520,Palmira,Valle del Cauca,1119.0,4,mayor
+76563,Pradera,Valle del Cauca,1252.0,4,mayor
+76606,Restrepo,Valle del Cauca,1490.0,3,medio
+76616,Riofrío,Valle del Cauca,1340.0,1,medio
+76622,Roldanillo,Valle del Cauca,1328.0,3,medio
+76670,San Pedro,Valle del Cauca,1216.0,3,mayor
+76736,Sevilla,Valle del Cauca,1420.0,1,medio
+76823,Toro,Valle del Cauca,1237.0,3,mayor
+76828,Trujillo,Valle del Cauca,1551.0,2,menor
+76834,Tuluá,Valle del Cauca,1387.0,2,medio
+76845,Ulloa,Valle del Cauca,1250.0,0,medio
+76863,Versalles,Valle del Cauca,1615.0,3,medio
+76869,Vijes,Valle del Cauca,1447.0,3,medio
+76890,Yotoco,Valle del Cauca,1253.0,3,mayor
+76892,Yumbo,Valle del Cauca,1312.0,4,medio
+81794,Tame,Arauca,1440.0,3,medio
+85001,Yopal,Casanare,1205.0,3,medio
+85015,Chámeza,Casanare,1534.0,2,menor
+85136,La Salina,Casanare,1786.0,4,medio
+85162,Monterrey,Casanare,1314.0,2,menor
+85225,Nunchía,Casanare,967.0,3,mayor
+85279,Recetor,Casanare,1415.0,3,medio
+85300,Sabanalarga,Casanare,1216.0,2,menor
+85315,Sácama,Casanare,1348.0,3,medio
+85400,Támara,Casanare,1359.0,3,medio
+85410,Tauramena,Casanare,1395.0,3,medio
+86001,Mocoa,Putumayo,1480.0,0,menor
+86320,Orito,Putumayo,1351.0,0,menor
+86568,Puerto Asís,Putumayo,266.0,0,medio
+86757,San Miguel,Putumayo,293.0,0,medio
+86885,Villagarzón,Putumayo,1497.0,0,menor

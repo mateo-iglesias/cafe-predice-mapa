@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const { mun, factor, f27, anios, dudosos, total, total27 } = window.DATOS;
+  const { mun, factor, anios, dudosos, total, total27 } = window.DATOS;
   const $ = (id) => document.getElementById(id);
   const GRANO = "#74401f", CLARO = "#dcb68a", CEREZA = "#c0273d", ROSA = "#e3a0a9", SIN = "#e7e6e4";
   const TRAMOS = [[3000, "#3a1a0d", "más de 3.000"], [1000, "#74401f", "1.000 a 3.000"],
@@ -23,7 +23,7 @@
     onEachFeature: (f, l) => {
       const { c, n, d } = f.properties, m = mun[c];
       capas[c] = l;
-      l.bindTooltip(() => `<b>${texto(m ? m.n : n)}</b>, ${texto(m ? m.d : d)}<br>${m ? `${ton(m.e[escenario][1])} en 2027` : "Sin pronóstico"}`, { sticky: true });
+      l.bindTooltip(() => `<b>${texto(m ? m.n : n)}</b>, ${texto(m ? m.d : d)}<br>${m ? `${ton(m.e[escenario][1])} en 2027<br>Riesgo ante El Niño: ${m.r}` : "Sin pronóstico"}`, { sticky: true });
       l.on("click", () => elegir(c, false));
     },
   }).addTo(mapa);
@@ -60,15 +60,24 @@
   }
 
   const nombreE = () => ESCENARIOS.find(([k]) => k === escenario)[1];
-  const cambioE = () => { const c = Math.round(100 * (f27[escenario] - 1)); return `${c > 0 ? "+" : c < 0 ? "−" : ""}${Math.abs(c)} %`; };
+  const cambioE = (m) => { const c = Math.round(100 * (m.f[escenario] - 1)); return `${c > 0 ? "+" : c < 0 ? "−" : ""}${Math.abs(c)} %`; };
   const botones = () => `<p class="si">Si en 2027 hay…</p><div class="botones">${ESCENARIOS.map(([k, t]) =>
     `<button type="button" data-e="${k}" aria-pressed="${k === escenario}">${t}</button>`).join("")}</div>`;
   const INDICE = '<p class="nota">Lo más probable hoy es Niño fuerte: el índice de septiembre a noviembre de 2026 fue 2,15.</p>';
 
+  // Regla de Cenicafé (Avance Técnico 445): altitud y meses secos. Ver src/riesgo_nino.py.
+  const RIESGO = {
+    mayor: "Es zona baja y con varios meses secos seguidos. Con Niño fuerte se calcula una baja de 10 %.",
+    medio: "No cumple del todo las condiciones de daño ni las de beneficio. Con El Niño no se suma ni se resta.",
+    menor: "Es zona alta y sin sequía larga. Con El Niño la cosecha podría subir.",
+  };
+  const riesgo = (m) => `<div class="riesgo ${m.r}"><b>Riesgo ante El Niño: ${m.r}</b>
+    <p>${RIESGO[m.r]}</p><p class="nota">Altitud cafetera media: ${num(m.alt)} m. Meses secos seguidos en un año normal: ${m.sec}. Es una guía, no una medición. <a href="#nino">Ver por qué</a></p></div>`;
+
   function ejemplo(m) {
     $("ejemplo-titulo").textContent = `La cuenta de 2027, con el ejemplo de ${m.n}`;
     $("ejemplo").innerHTML = `<div><b>${dec(m.b)} t/ha</b><span>promedio de 2024, 2025 y el estimado de 2026</span></div><em>→</em>
-      <div><b>${cambioE()}</b><span>ajuste por el clima (${nombreE()}): queda en ${dec(m.b * f27[escenario])} t/ha</span></div><em>×</em>
+      <div><b>${cambioE(m)}</b><span>ajuste por el clima (${nombreE()}): queda en ${dec(m.b * m.f[escenario])} t/ha</span></div><em>×</em>
       <div><b>${num(m.area)} ha</b><span>área cosechada en 2025</span></div><em>=</em>
       <div><b>${ton(m.e[escenario][1])}</b><span>cosecha esperada en 2027</span></div>`;
   }
@@ -80,7 +89,7 @@
       p.innerHTML = `<h2>Colombia</h2><p class="grande">${num(total27[escenario])} <small>toneladas esperadas en 2027</small></p>
         <p class="nota">Suma de ${Object.keys(mun).length} municipios, en café verde.</p>
         ${botones()}${INDICE}
-        <p class="aviso"><b>Es solo cantidad.</b> El Niño también puede dañar la calidad del grano. <a href="#nino">Ver por qué</a></p>
+        <p class="aviso"><b>El Niño no afecta igual a todos.</b> Al elegirlo, unos municipios suben, otros bajan y otros quedan igual. Toca uno para ver su riesgo. <a href="#nino">Ver por qué</a></p>
         <section><h3>Las cinco cosechas más grandes</h3><dl>${Object.values(mun).sort((a, b) => b.e[escenario][1] - a.e[escenario][1]).slice(0, 5)
           .map((x) => `<dt>${texto(x.n)}, ${texto(x.d)}</dt><dd>${ton(x.e[escenario][1])}</dd>`).join("")}</dl></section>
         <section><h3>¿Y 2026?</h3><p>Se estiman ${ton(total)}, con datos hasta agosto. La cifra oficial por municipio todavía no existe.</p></section>
@@ -97,11 +106,11 @@
       <p class="grande">${num(e[1])} <small>toneladas en 2027</small></p>
       <p>Rango: de ${num(e[0])} a ${ton(e[2])}</p>
       ${botones()}${INDICE}
-      <p class="aviso"><b>Es solo cantidad, con el promedio del país.</b> El Niño puede dañar la calidad y bajar la cosecha en zonas bajas o secas. <a href="#nino">Ver por qué</a></p>
+      ${riesgo(m)}
       <section><h3>Qué influyó en el pronóstico de 2027</h3><dl>
         <dt>Rendimiento medio de 2024 a 2026</dt><dd>${dec(m.b)} t/ha</dd>
-        <dt>Ajuste por el clima: ${nombreE()}</dt><dd>${cambioE()}</dd>
-        <dt>Rendimiento esperado</dt><dd>${dec(m.b * f27[escenario])} t/ha</dd>
+        <dt>Ajuste por el clima: ${nombreE()}</dt><dd>${cambioE(m)}</dd>
+        <dt>Rendimiento esperado</dt><dd>${dec(m.b * m.f[escenario])} t/ha</dd>
         <dt>Área cosechada en 2025</dt><dd>${num(m.area)} ha</dd></dl></section>
       <section><h3>¿Y 2026?</h3><p>Se estiman <b>${ton(m.p[1])}</b> (de ${num(m.p[0])} a ${num(m.p[2])}). La cifra oficial por municipio todavía no existe.</p></section>
       <section><h3>Cuánto falló antes</h3>${m.err === null ? "<p>No hay años suficientes para medirlo.</p>"

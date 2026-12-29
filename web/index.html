@@ -9,14 +9,14 @@
 <meta property="og:title" content="Café Predice: cosecha de café por municipio">
 <meta property="og:description" content="Toca un municipio y mira su cosecha esperada en 2027, su rango y su error.">
 <meta property="og:type" content="website">
-<link rel="icon" href="icono.svg?v=20261229b" type="image/svg+xml">
+<link rel="icon" href="icono.svg?v=20261229c" type="image/svg+xml">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=20261229b">
+<link rel="stylesheet" href="estilo.css?v=20261229c">
 </head>
 <body>
 <header>
   <div class="marca">
-    <img src="icono.svg?v=20261229b" alt="" width="48" height="48">
+    <img src="icono.svg?v=20261229c" alt="" width="48" height="48">
     <div>
       <h1>Café Predice</h1>
       <p>Cosecha de café esperada en 2027, municipio por municipio</p>
@@ -113,8 +113,19 @@
       <p>Cenicafé explica que <a href="https://publicaciones.cenicafe.org/index.php/avances_tecnicos/article/download/503/556/516">El Niño no es una amenaza igual en todas partes</a>. Otra de sus publicaciones, el Avance Técnico 390, señala que sufren más las zonas cálidas, con poca lluvia o suelos que guardan poca agua, y que en lugares muy lluviosos y con poco sol puede incluso ayudar a la cosecha.</p>
       <p>Un <a href="https://ideas.repec.org/a/bla/agecon/v49y2018i5p623-633.html">estudio de 2018 sobre Colombia</a> también encontró que la producción nacional sube después de El Niño y baja con La Niña, y que el efecto total es pequeño.</p>
       <h3>Qué muestra el mapa</h3>
-      <p>El pronóstico de 2027 usa solo el cambio de <b>cantidad</b> en la cosecha siguiente, medido en todo el país desde 1959: +11 % con Niño fuerte, +7 % con Niño débil, 0 % en año normal y −9 % con La Niña. La diferencia entre Niño fuerte y año normal puede ser casualidad.</p>
-      <p><b>No incluye</b> la calidad del grano, la broca ni la posible caída de 2028. Tampoco distingue zonas: en un municipio bajo o seco, la cosecha podría bajar aunque el mapa muestre una subida.</p>
+      <p>Cada municipio tiene un riesgo ante El Niño, según una regla de <a href="https://static.contextoganadero.com/Publicaciones/AT_445.pdf">Cenicafé (Avance Técnico 445)</a>. El número sube, baja o queda igual según ese riesgo:</p>
+      <div class="tabla"><table class="eventos">
+        <thead><tr><th scope="col">Riesgo</th><th scope="col">Municipios</th><th scope="col">Niño fuerte</th><th scope="col">Niño débil</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mayor: zona baja y con más de 2 meses secos seguidos</th><td>60</td><td class="baja">−10 %</td><td>0 %</td></tr>
+          <tr><th scope="row">Medio: los demás</th><td>408</td><td>0 %</td><td>0 %</td></tr>
+          <tr><th scope="row">Menor: zona alta y sin esa sequía</th><td>168</td><td>+11 %</td><td>+7 %</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota">Zona baja: menos de 1.300 m, o de 1.100 m en el Caribe, los Llanos y la Amazonia. Zona alta: más de 1.500 m, o de 1.200 m en esas regiones. Mes seco: menos de 100 mm de lluvia, un límite que elegimos nosotros. Con La Niña se usa −9 % en todos.</p>
+      <p><b>Los porcentajes son supuestos, no medidas de cada municipio.</b> El −10 % es la caída del país que <a href="https://mpra.ub.uni-muenchen.de/89984/1/MPRA_paper_89984.pdf">un estudio</a> atribuye al Niño de 1997-98. El +11 % y el +7 % son el cambio de todo el país en la cosecha siguiente, desde 1959, y pueden ser casualidad.</p>
+      <p><b>Las cifras oficiales no confirman la caída.</b> En las cosechas de 2010, 2015 y 2019, con Niño débil, los municipios de riesgo mayor no bajaron más que los demás. No hay cifras municipales confiables de un Niño fuerte para comprobarlo.</p>
+      <p><b>No incluye</b> el tipo de suelo, la calidad del grano, la broca ni la posible caída de 2028.</p>
     </div>
   </section>
 
@@ -145,7 +156,7 @@
         <dt>Cosecha por municipio</dt><dd>Evaluaciones Agropecuarias Municipales: <a href="https://www.datos.gov.co/d/2pnw-mmge">2007-2018</a>, Ministerio de Agricultura, y <a href="https://www.datos.gov.co/d/uejq-wxrr">2019-2025</a>, UPRA. Licencia CC BY-SA 4.0.</dd>
         <dt>Producción del país</dt><dd><a href="https://federaciondecafeteros.org/estadisticas-cafeteras/">Estadísticas de la Federación Nacional de Cafeteros</a>.</dd>
         <dt>El Niño</dt><dd>Índice RONI de la NOAA.</dd>
-        <dt>Lluvia, temperatura y altitud</dt><dd>CHIRPS v3.0, NASA POWER y SRTM. Se usaron para probar la inteligencia artificial.</dd>
+        <dt>Lluvia, temperatura y altitud</dt><dd>CHIRPS v3.0, NASA POWER y SRTM. Se usaron para probar la inteligencia artificial; la lluvia y la altitud, también para el riesgo ante El Niño.</dd>
         <dt>Mapa</dt><dd>DANE, 2024.</dd>
       </dl>
     </div>
@@ -153,7 +164,7 @@
 </div>
 <footer><p>Proyecto independiente, sin vínculo con las entidades que publican los datos.</p><a href="#inicio">Volver al mapa</a></footer>
 <script src="lib/leaflet.js"></script>
-<script src="datos.js?v=20261229b"></script>
-<script src="app.js?v=20261229b"></script>
+<script src="datos.js?v=20261229c"></script>
+<script src="app.js?v=20261229c"></script>
 </body>
 </html>

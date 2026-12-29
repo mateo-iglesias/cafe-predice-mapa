@@ -47,6 +47,11 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; border-bottom
 .grande small { display: inline-block; font-size: 1rem; font-weight: 500; color: var(--tinta); }
 #panel section { border-top: 1px solid var(--linea); margin-top: 18px; padding-top: 14px; }
 .si { font-weight: 600; margin: 18px 0 8px; }
+.riesgo { border-left: 5px solid #b7a08d; background: var(--tenue); border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: .92rem; }
+.riesgo p { margin: 4px 0 0; }
+.riesgo.mayor { border-color: #c0273d; }
+.riesgo.medio { border-color: #d39d62; }
+.riesgo.menor { border-color: var(--hoja); }
 .botones { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
 .botones button { font: inherit; font-size: .92rem; min-height: 44px; border: 1px solid #b7a08d; border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
 .botones button:hover { background: var(--tenue); }

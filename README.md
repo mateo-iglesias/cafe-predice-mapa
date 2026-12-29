@@ -10,7 +10,7 @@ Al tocar un municipio se ve su cosecha esperada en 2027, el rango probable, cóm
 con El Niño o La Niña, el estimado de 2026, qué influyó en el cálculo y cuánto falló el método en años pasados.
 
 ## Resultados
-- **Cosecha esperada en 2027:** 874.145 toneladas de café verde si se confirma un Niño fuerte, 784.310 en
+- **Cosecha esperada en 2027:** 816.528 toneladas de café verde si se confirma un Niño fuerte, 784.310 en
   un año normal y 713.661 con La Niña.
 - **Estimado de 2026:** 732.822 toneladas, con datos hasta agosto. La cifra oficial por municipio aún no existe.
 - **Error:** 17 % a un año y 21 % a dos años, en pruebas de 2016 a 2025. Si se cuentan solo los
@@ -38,10 +38,13 @@ estos datos no se pueden ver.
 ## Límites
 - En 2014, 2016, 2018, 2020, 2024 y 2025 más de la mitad de los municipios cambió casi lo mismo.
   Es probable que esas cifras se calcularan y no se observaran en cada lugar.
-- El efecto de El Niño se midió para todo el país y se aplica igual a todos los municipios. Es una
-  coincidencia histórica, no una prueba de causa. Solo cuenta la cantidad de la cosecha siguiente: no
-  incluye el daño a la calidad, la broca, la caída que suele venir un año después ni las pérdidas en
-  zonas bajas y secas.
+- El efecto de El Niño cambia según el riesgo del municipio, con una regla de Cenicafé (Avance Técnico 445)
+  de altitud y meses secos: con Niño fuerte, -10 % en 60 municipios, 0 % en 408 y +11 % en 168. Los
+  porcentajes son supuestos con cifras de todo el país, y los datos municipales no confirman la caída.
+  Las columnas de El Niño en `pronostico_municipios.csv` son el cálculo nacional, antes de aplicar ese riesgo;
+  la clase de cada municipio está en `riesgo_nino.csv`.
+- Solo cuenta la cantidad de la cosecha siguiente: no incluye el suelo, la calidad, la broca ni la caída que
+  suele venir un año después.
 - No reemplaza el consejo de un técnico ni sirve para decidir créditos o ventas.
 
 ## Qué hay aquí
