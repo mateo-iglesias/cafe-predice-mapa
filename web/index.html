@@ -4,49 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Café Predice: cosecha de café por municipio</title>
-<meta name="description" content="Pronóstico de la cosecha de café 2026 para 636 municipios de Colombia, con su rango y su error.">
+<meta name="description" content="Pronóstico de la cosecha de café 2026 para 636 municipios de Colombia, con su rango, su error y la explicación de cómo se hizo.">
+<meta name="theme-color" content="#2e160c">
 <meta property="og:title" content="Café Predice: cosecha de café por municipio">
 <meta property="og:description" content="Toca un municipio y mira su cosecha esperada en 2026, su rango y su error.">
 <meta property="og:type" content="website">
-<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="icon" href="icono.svg?v=20261229" type="image/svg+xml">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=20261229">
 </head>
 <body>
 <header>
-  <div>
-    <h1>Café Predice</h1>
-    <p>Cosecha de café esperada en 2026. Toca un municipio.</p>
+  <div class="marca">
+    <img src="icono.svg?v=20261229" alt="" width="48" height="48">
+    <div>
+      <h1>Café Predice</h1>
+      <p>Cosecha de café esperada en 2026, municipio por municipio</p>
+    </div>
   </div>
+  <nav aria-label="Secciones">
+    <a href="#como">Cómo se hizo</a>
+    <a href="#precision">Precisión</a>
+    <a href="#nino">El Niño</a>
+    <a href="#limites">Límites</a>
+    <a href="#fuentes">Fuentes</a>
+  </nav>
   <form id="buscador" role="search">
     <label for="buscar">Buscar municipio</label>
     <input id="buscar" list="lista" autocomplete="off" placeholder="Ej.: Pitalito, Huila">
     <datalist id="lista"></datalist>
   </form>
 </header>
-<main>
+<main id="inicio">
   <div class="zona-mapa">
     <div id="mapa" aria-label="Mapa de municipios cafeteros"></div>
     <div id="leyenda"></div>
   </div>
   <aside id="panel" aria-live="polite"></aside>
 </main>
-<footer>
-  <details>
-    <summary>Cómo se hizo y qué límites tiene</summary>
-    <ul>
-      <li><b>Método:</b> promedio del rendimiento de los 3 años anteriores, ajustado con la producción nacional hasta agosto de 2026, por el área cosechada en 2025. Se probaron LightGBM y una red neuronal, y no fueron más precisos.</li>
-      <li><b>Error:</b> en pruebas de 2016 a 2025, el error fue de 17 % a un año y de 21 % a dos años.</li>
-      <li><b>Rango:</b> acertó en 85 de cada 100 casos a un año, y en 74 de cada 100 a dos años.</li>
-      <li><b>Cifras dudosas:</b> en 2014, 2016, 2018, 2020, 2024 y 2025 más de la mitad de los municipios cambió casi lo mismo. Es probable que esas cifras se calcularan y no se observaran en cada lugar.</li>
-      <li><b>El Niño:</b> el efecto se midió en la producción nacional desde 1959 y se aplica igual a todos los municipios. Es una coincidencia histórica, no una prueba de causa.</li>
-      <li>No reemplaza el consejo de un técnico ni sirve para tomar decisiones de crédito o venta.</li>
-    </ul>
-  </details>
-  <p>Datos: Evaluaciones Agropecuarias Municipales (<a href="https://www.datos.gov.co/d/2pnw-mmge">2007-2018</a>, <a href="https://www.datos.gov.co/d/uejq-wxrr">2019-2025</a>, CC BY-SA 4.0), <a href="https://federaciondecafeteros.org/estadisticas-cafeteras/">estadísticas de la Federación Nacional de Cafeteros</a>, índice RONI de la NOAA y mapa del DANE. Proyecto independiente, sin vínculo con estas entidades ni con Cenicafé.</p>
-</footer>
+
+<div class="explica">
+  <section id="como">
+    <h2>Cómo se hizo</h2>
+    <div>
+      <p class="entrada">Se tomaron 19 años de cifras oficiales de café, se revisaron con reglas automáticas y se probaron varias formas de pronosticar. Cada una se puso a prueba con años que ya pasaron.</p>
+      <ol class="pasos">
+        <li><h3>Reunir los datos</h3><p>Dos bases oficiales de cosecha, de 2007 a 2025: 11.722 registros de 681 municipios. También lluvia, temperatura, altitud, El Niño y la producción del país mes a mes.</p></li>
+        <li><h3>Revisar su calidad</h3><p>Se marcaron valores imposibles, cifras repetidas y saltos bruscos. No se borró ningún registro: 95 no se usaron para calcular.</p></li>
+        <li><h3>Hacer la competencia</h3><p>Compitieron cuentas sencillas contra inteligencia artificial. Para pronosticar cada año solo se usó información anterior, como en la vida real.</p></li>
+        <li><h3>Elegir y medir</h3><p>La inteligencia artificial no cumplió la regla y se eligió una cuenta sencilla. Con sus errores pasados se calculó el rango de cada municipio: entre qué valores debería quedar la cosecha.</p></li>
+      </ol>
+      <h3 id="ejemplo-titulo"></h3>
+      <div id="ejemplo" class="cuenta"></div>
+      <p class="nota">Toca otro municipio en el mapa y esta cuenta cambia. El ajuste del país compara la producción nacional de los últimos 12 meses, hasta agosto de 2026, con la de los 3 años anteriores.</p>
+    </div>
+  </section>
+
+  <section id="precision">
+    <h2>Qué tan bueno es</h2>
+    <div>
+      <p class="entrada">Sirve para orientarse, pero no es exacto. A un año falla cerca del 17 %: si dice 100 toneladas, lo normal es equivocarse por unas 17.</p>
+      <dl class="cifras">
+        <div><dt>Error a un año</dt><dd>17 %</dd></div>
+        <div><dt>Error a dos años</dt><dd>21 %</dd></div>
+        <div><dt>El rango acertó a un año</dt><dd>85 de 100</dd></div>
+        <div><dt>El rango acertó a dos años</dt><dd>74 de 100</dd></div>
+      </dl>
+      <p class="nota">Pruebas de 2016 a 2025. El rango debía acertar 80 de cada 100 veces: el de 2027 se queda corto.</p>
+      <h3>La competencia entre métodos</h3>
+      <p>Error en toneladas en los 7 años con datos más confiables. Menos es mejor.</p>
+      <div class="tabla"><table class="metodos">
+        <thead><tr><th scope="col">Método</th><th scope="col">Error</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Inteligencia artificial: árboles de decisión, primer intento</th><td><i style="--v:20.9"></i>20,9 %</td></tr>
+          <tr><th scope="row">Inteligencia artificial: red neuronal, primer intento</th><td><i style="--v:21.4"></i>21,4 %</td></tr>
+          <tr class="usado"><th scope="row">Promedio de 3 años con ajuste del país <b>(el que se usa)</b></th><td><i style="--v:21.4"></i>21,4 %</td></tr>
+          <tr><th scope="row">Promedio de 3 años</th><td><i style="--v:22.1"></i>22,1 %</td></tr>
+          <tr><th scope="row">Igual que el año pasado</th><td><i style="--v:22.4"></i>22,4 %</td></tr>
+          <tr><th scope="row">Red neuronal, con el dato del país</th><td><i style="--v:22.7"></i>22,7 %</td></tr>
+          <tr><th scope="row">Árboles de decisión, con el dato del país</th><td><i style="--v:24.0"></i>24,0 %</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>¿Por qué no se usa la inteligencia artificial?</b> Antes de empezar se fijó una regla: debía tener menos error en el rendimiento y ganarle al mejor método simple en al menos 4 de los 7 años. Los árboles de decisión (LightGBM) ganaron solo 3 en el primer intento. En el segundo ganaron 4, pero con más error. Todos los métodos quedaron muy cerca y con 7 años la diferencia puede ser azar, así que se eligió uno simple y fácil de explicar.</p>
+      <p>Si se cuentan todos los años desde 2013, repetir la cifra del año pasado falla menos que el método usado: 17,1 % contra 19,8 %. Esos años incluyen cifras dudosas que favorecen a quien repite.</p>
+    </div>
+  </section>
+
+  <section id="nino">
+    <h2>El Niño y La Niña</h2>
+    <div>
+      <p class="entrada">El Niño sí golpea al café: menos lluvia y más calor dañan granos, favorecen la broca y bajan la calidad. Pero el efecto en la cantidad cambia según el lugar y según el año que se mire.</p>
+      <div class="tabla"><table class="eventos">
+        <caption>Producción del país con cada Niño fuerte, frente al año anterior</caption>
+        <thead><tr><th scope="col">Empezó en</th><th scope="col">Ese año</th><th scope="col">Un año después</th><th scope="col">Dos años después</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1957</th><td class="baja">−20 %</td><td>+34 %</td><td>+2 %</td></tr>
+          <tr><th scope="row">1965</th><td class="baja">−16 %</td><td>+20 %</td><td class="baja">−16 %</td></tr>
+          <tr><th scope="row">1972</th><td>+3 %</td><td>+13 %</td><td class="baja">−19 %</td></tr>
+          <tr><th scope="row">1982</th><td class="baja">−10 %</td><td>+13 %</td><td class="baja">−16 %</td></tr>
+          <tr><th scope="row">1991</th><td>+15 %</td><td class="baja">−1 %</td><td class="baja">−15 %</td></tr>
+          <tr><th scope="row">1997</th><td class="baja">−4 %</td><td>+19 %</td><td class="baja">−29 %</td></tr>
+          <tr><th scope="row">2015</th><td>+17 %</td><td>0 %</td><td>0 %</td></tr>
+          <tr class="medio"><th scope="row">Valor del medio</th><td class="baja">−4 %</td><td>+13 %</td><td class="baja">−16 %</td></tr>
+        </tbody>
+      </table></div>
+      <p>Lo más repetido fue una subida al año siguiente y una caída después. Son solo 7 casos: muestran un patrón, no lo prueban. También influyeron los precios, la roya y la renovación de cafetales.</p>
+      <h3>Dónde hace más daño</h3>
+      <p>Cenicafé explica que <a href="https://publicaciones.cenicafe.org/index.php/avances_tecnicos/article/download/503/556/516">El Niño no es una amenaza igual en todas partes</a>. Otra de sus publicaciones, el Avance Técnico 390, señala que sufren más las zonas cálidas, con poca lluvia o suelos que guardan poca agua, y que en lugares muy lluviosos y con poco sol puede incluso ayudar a la cosecha.</p>
+      <p>Un <a href="https://ideas.repec.org/a/bla/agecon/v49y2018i5p623-633.html">estudio de 2018 sobre Colombia</a> también encontró que la producción nacional sube después de El Niño y baja con La Niña, y que el efecto total es pequeño.</p>
+      <h3>Qué muestra el mapa</h3>
+      <p>Los botones de 2027 usan solo el cambio de <b>cantidad</b> en la cosecha siguiente, medido en todo el país desde 1959: +11 % con Niño fuerte, +7 % con Niño débil, 0 % en año normal y −9 % con La Niña. La diferencia entre Niño fuerte y año normal puede ser casualidad.</p>
+      <p><b>No incluyen</b> la calidad del grano, la broca ni la posible caída de 2028. Tampoco distinguen zonas: en un municipio bajo o seco, la cosecha podría bajar aunque el mapa muestre una subida.</p>
+    </div>
+  </section>
+
+  <section id="limites">
+    <h2>Límites</h2>
+    <div>
+      <ul>
+        <li><b>Hay cifras oficiales dudosas.</b> En 2014, 2016, 2018, 2020, 2024 y 2025 más de la mitad de los municipios cambió casi lo mismo. Es probable que esas cifras se calcularan y no se observaran en cada lugar.</li>
+        <li><b>No se encontraron municipios que resistan mejor El Niño.</b> Se buscaron y salieron 33 candidatos, los mismos que saldrían por azar. No prueba que no existan: con estos datos no se pueden ver.</li>
+        <li><b>El Niño es una coincidencia histórica,</b> no una prueba de causa. También cambiaron los precios, la roya y la renovación de cafetales.</li>
+        <li><b>No es una recomendación.</b> No reemplaza el consejo de un técnico ni sirve para decidir créditos o ventas.</li>
+      </ul>
+      <h3>Palabras que se usan aquí</h3>
+      <dl class="palabras">
+        <dt>Café verde</dt><dd>El grano seco y sin cáscara, antes de tostarlo.</dd>
+        <dt>Rendimiento</dt><dd>Toneladas que da cada hectárea cosechada (t/ha).</dd>
+        <dt>Rango</dt><dd>Los valores entre los que debería quedar la cosecha.</dd>
+        <dt>Árboles de decisión</dt><dd>Muchas reglas pequeñas que se corrigen entre sí.</dd>
+        <dt>Red neuronal</dt><dd>Cálculos en capas que aprenden patrones.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="fuentes">
+    <h2>Fuentes</h2>
+    <div>
+      <dl class="palabras">
+        <dt>Cosecha por municipio</dt><dd>Evaluaciones Agropecuarias Municipales: <a href="https://www.datos.gov.co/d/2pnw-mmge">2007-2018</a>, Ministerio de Agricultura, y <a href="https://www.datos.gov.co/d/uejq-wxrr">2019-2025</a>, UPRA. Licencia CC BY-SA 4.0.</dd>
+        <dt>Producción del país</dt><dd><a href="https://federaciondecafeteros.org/estadisticas-cafeteras/">Estadísticas de la Federación Nacional de Cafeteros</a>.</dd>
+        <dt>El Niño</dt><dd>Índice RONI de la NOAA.</dd>
+        <dt>Lluvia, temperatura y altitud</dt><dd>CHIRPS v3.0, NASA POWER y SRTM. Se usaron para probar la inteligencia artificial.</dd>
+        <dt>Mapa</dt><dd>DANE, 2024.</dd>
+      </dl>
+      <p>Los datos y la página se pueden descargar en <a href="https://github.com/mateo-iglesias/cafe-predice-mapa">GitHub</a>.</p>
+    </div>
+  </section>
+</div>
+<footer><p>Proyecto independiente, sin vínculo con las entidades que publican los datos.</p><a href="#inicio">Volver al mapa</a></footer>
 <script src="lib/leaflet.js"></script>
-<script src="datos.js"></script>
-<script src="app.js"></script>
+<script src="datos.js?v=20261229"></script>
+<script src="app.js?v=20261229"></script>
 </body>
 </html>

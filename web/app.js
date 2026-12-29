@@ -2,16 +2,16 @@
 (() => {
   const { mun, factor, anios, dudosos, total } = window.DATOS;
   const $ = (id) => document.getElementById(id);
-  const HOJA = "#1d6b41", CLARO = "#a9cdb8", CEREZA = "#c0273d";
-  const TRAMOS = [[3000, "#0c4527", "más de 3.000"], [1000, "#2f7f52", "1.000 a 3.000"],
-    [300, "#63a782", "300 a 1.000"], [50, "#97c8ac", "50 a 300"], [0, "#c4e3d0", "menos de 50"]];
+  const GRANO = "#74401f", CLARO = "#dcb68a", CEREZA = "#c0273d", SIN = "#e7e6e4";
+  const TRAMOS = [[3000, "#3a1a0d", "más de 3.000"], [1000, "#74401f", "1.000 a 3.000"],
+    [300, "#aa6c38", "300 a 1.000"], [50, "#d39d62", "50 a 300"], [0, "#f0cf9a", "menos de 50"]];
   const ESCENARIOS = [["nino_fuerte", "Niño fuerte"], ["nino_debil", "Niño débil"], ["normal", "Año normal"], ["nina", "La Niña"]];
   let escenario = "nino_fuerte", elegido = null;
 
   const num = (v) => v.toLocaleString("es-CO", { maximumFractionDigits: v < 10 ? 1 : 0, useGrouping: "always" });
   const ton = (v) => `${num(v)} t`;
   const dec = (v) => v.toLocaleString("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const color = (c) => mun[c] ? TRAMOS.find(([min]) => mun[c].p[1] >= min)[1] : "#ededed";
+  const color = (c) => mun[c] ? TRAMOS.find(([min]) => mun[c].p[1] >= min)[1] : SIN;
   const texto = (s) => { const d = document.createElement("i"); d.textContent = s; return d.innerHTML; };
 
   const mapa = L.map("mapa", { preferCanvas: true, minZoom: 5, maxZoom: 11, zoomSnap: 0.25, attributionControl: false, zoomControl: false });
@@ -27,13 +27,16 @@
       l.on("click", () => elegir(c, false));
     },
   }).addTo(mapa);
+  const borde = L.layerGroup().addTo(mapa);
   const encuadrar = () => mapa.fitBounds([[0.9, -78.2], [11.2, -71.8]]);
   encuadrar();
 
   function elegir(c, acercar) {
-    if (elegido) capa.resetStyle(capas[elegido]);
     elegido = c;
-    capas[c].setStyle({ color: CEREZA, weight: 3 }).bringToFront();
+    // Borde blanco debajo del rojo: se distingue sobre los marrones oscuros.
+    borde.clearLayers();
+    for (const [color, weight] of [["#fff", 7], [CEREZA, 3.5]])
+      borde.addLayer(L.geoJSON(capas[c].feature, { interactive: false, style: { color, weight, fill: false } }));
     if (acercar) mapa.fitBounds(capas[c].getBounds(), { maxZoom: 9, padding: [60, 60] });
     pintar();
     $("panel").scrollTop = 0;
@@ -47,17 +50,27 @@
       `<rect x="${i * paso + (paso - ancho) / 2}" y="${y(v)}" width="${ancho}" height="${Math.max(abajo - y(v), 0.5)}" rx="2" fill="${c}"><title>${t}: ${ton(v)}</title></rect>`;
     const k = anios.length, cx = k * paso + paso / 2;
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Producción de 2013 a 2025 y pronóstico de 2026">
-      <line x1="0" x2="${W}" y1="${abajo}" y2="${abajo}" stroke="#c3cec7"/>
-      ${anios.map((a, i) => barra(i, m.h[i], dudosos.includes(a) ? CLARO : HOJA, a)).join("")}
+      <line x1="0" x2="${W}" y1="${abajo}" y2="${abajo}" stroke="#b7a08d"/>
+      ${anios.map((a, i) => barra(i, m.h[i], dudosos.includes(a) ? CLARO : GRANO, a)).join("")}
       ${barra(k, m.p[1], CEREZA, "2026, esperado")}
-      <path d="M${cx} ${y(m.p[2])}V${y(m.p[0])}M${cx - 5} ${y(m.p[2])}h10M${cx - 5} ${y(m.p[0])}h10" stroke="#17261d" stroke-width="1.5" fill="none"/>
+      <path d="M${cx} ${y(m.p[2])}V${y(m.p[0])}M${cx - 5} ${y(m.p[2])}h10M${cx - 5} ${y(m.p[0])}h10" stroke="#2b1a12" stroke-width="1.5" fill="none"/>
       ${[0, 4, 8, k].map((i) => `<text x="${i * paso + paso / 2}" y="144" text-anchor="middle">${anios[i] || 2026}</text>`).join("")}
       <text x="0" y="11">Máximo: ${ton(tope)}</text></svg>
-      <p class="clave"><span><i style="background:${HOJA}"></i>dato oficial</span><span><i style="background:${CLARO}"></i>dato oficial dudoso</span><span><i style="background:${CEREZA}"></i>pronóstico y su rango</span></p>`;
+      <p class="clave"><span><i style="background:${GRANO}"></i>dato oficial</span><span><i style="background:${CLARO}"></i>dato oficial dudoso</span><span><i style="background:${CEREZA}"></i>pronóstico y su rango</span></p>`;
+  }
+
+  function ejemplo(m) {
+    const cambio = Math.round(100 * (factor - 1));
+    $("ejemplo-titulo").textContent = `La cuenta, con el ejemplo de ${m.n}`;
+    $("ejemplo").innerHTML = `<div><b>${dec(m.r3)} t/ha</b><span>promedio de sus últimos 3 años</span></div><em>→</em>
+      <div><b>${cambio > 0 ? "+" : "−"}${Math.abs(cambio)} %</b><span>ajuste por cómo viene el país: queda en ${dec(m.r)} t/ha</span></div><em>×</em>
+      <div><b>${num(m.area)} ha</b><span>área cosechada en 2025</span></div><em>=</em>
+      <div><b>${ton(m.p[1])}</b><span>cosecha esperada en 2026</span></div>`;
   }
 
   function pintar() {
     const p = $("panel"), m = mun[elegido];
+    ejemplo(m || mun["41551"]); // Pitalito, la cosecha más grande
     if (!elegido) {
       p.innerHTML = `<h2>Colombia</h2><p class="grande">${num(total)} <small>toneladas esperadas en 2026</small></p>
         <p class="nota">Suma de ${Object.keys(mun).length} municipios, en café verde.</p>
@@ -78,7 +91,7 @@
       <section><h3>Si en 2027 hay…</h3>
         <div class="botones">${ESCENARIOS.map(([k, t]) => `<button type="button" data-e="${k}" aria-pressed="${k === escenario}">${t}</button>`).join("")}</div>
         <p class="valor">${ton(e[1])}</p><p>Rango: de ${num(e[0])} a ${ton(e[2])}</p>
-        <p class="nota">El índice de septiembre a noviembre de 2026 (2,15) apunta a Niño fuerte. Este rango es menos seguro que el de 2026.</p></section>
+        <p class="nota">El índice de septiembre a noviembre de 2026 (2,15) apunta a Niño fuerte. Este rango es menos seguro que el de 2026.</p><p class="aviso"><b>Es solo cantidad, con el promedio del país.</b> El Niño puede dañar la calidad y bajar la cosecha en zonas bajas o secas. <a href="#nino">Ver por qué</a></p></section>
       <section><h3>Qué influyó en el pronóstico de 2026</h3><dl>
         <dt>Rendimiento medio de los últimos 3 años</dt><dd>${dec(m.r3)} t/ha</dd>
         <dt>Ajuste por la producción del país</dt><dd>${cambio > 0 ? "+" : "−"}${Math.abs(cambio)} %</dd>
@@ -109,7 +122,7 @@
   $("buscador").addEventListener("submit", (ev) => { ev.preventDefault(); $("buscar").setCustomValidity(""); buscar(false); });
 
   $("leyenda").innerHTML = "<b>Toneladas en 2026</b>" + TRAMOS.map(([, c, t]) => `<div><i style="background:${c}"></i>${t}</div>`).join("")
-    + '<div><i style="background:#ededed"></i>sin pronóstico</div>';
+    + '<div><i style="background:' + SIN + '"></i>sin pronóstico</div>';
   addEventListener("resize", () => { mapa.invalidateSize(); if (!elegido) encuadrar(); });
   pintar();
 })();

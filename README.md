@@ -24,8 +24,9 @@ con El Niño o La Niña, qué influyó en el cálculo y cuánto falló el métod
 3. Cada año se pronosticó usando solo información anterior, como habría pasado en la realidad.
 4. La regla para elegir se escribió antes de entrenar.
 
-**La inteligencia artificial no ganó.** LightGBM no cumplió la regla en dos intentos. Se usa un
-método más simple: el promedio del rendimiento de 3 años, ajustado con la producción nacional.
+**La inteligencia artificial no cumplió la regla** en dos intentos. En el primero, LightGBM tuvo un
+poco menos de error en toneladas (20,9 % contra 21,4 % en los años confiables), pero solo ganó 3 de
+7 años. Las diferencias son pequeñas y pueden ser azar, así que se usa un método más simple: el promedio del rendimiento de 3 años, ajustado con la producción nacional.
 
 ## Lo que no se encontró
 Se buscaron municipios que resistieran El Niño mejor que los demás. Salieron 33 candidatos, los
@@ -36,7 +37,9 @@ estos datos no se pueden ver.
 - En 2014, 2016, 2018, 2020, 2024 y 2025 más de la mitad de los municipios cambió casi lo mismo.
   Es probable que esas cifras se calcularan y no se observaran en cada lugar.
 - El efecto de El Niño se midió para todo el país y se aplica igual a todos los municipios. Es una
-  coincidencia histórica, no una prueba de causa.
+  coincidencia histórica, no una prueba de causa. Solo cuenta la cantidad de la cosecha siguiente: no
+  incluye el daño a la calidad, la broca, la caída que suele venir un año después ni las pérdidas en
+  zonas bajas y secas.
 - No reemplaza el consejo de un técnico ni sirve para decidir créditos o ventas.
 
 ## Qué hay aquí
@@ -69,4 +72,4 @@ python3 src/limpiar.py
   El Niño: índice RONI de la NOAA. Mapa: DANE, MGN 2024.
 - El mapa usa [Leaflet](https://leafletjs.com), con su propia licencia en `web/lib/`.
 
-Proyecto independiente, sin vínculo con estas entidades ni con Cenicafé.
+Proyecto independiente, sin vínculo con las entidades que publican los datos.
