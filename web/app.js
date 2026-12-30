@@ -14,7 +14,9 @@
   const color = (c) => mun[c] ? TRAMOS.find(([min]) => mun[c].e[escenario][1] >= min)[1] : SIN;
   const texto = (s) => { const d = document.createElement("i"); d.textContent = s; return d.innerHTML; };
 
-  const mapa = L.map("mapa", { preferCanvas: true, minZoom: 5, maxZoom: 11, zoomSnap: 0.25, attributionControl: false, zoomControl: false });
+  const mapa = L.map("mapa", { preferCanvas: true, minZoom: 5, maxZoom: 11, zoomSnap: 0.25, attributionControl: false, zoomControl: false, scrollWheelZoom: false });
+  // La rueda del ratón solo acerca después de tocar el mapa: así no atrapa a quien baja por la página.
+  mapa.on("focus", () => mapa.scrollWheelZoom.enable()).on("blur", () => mapa.scrollWheelZoom.disable());
   L.control.zoom({ position: "topright", zoomInTitle: "Acercar", zoomOutTitle: "Alejar" }).addTo(mapa);
   const base = (f) => ({ fillColor: color(f.properties.c), fillOpacity: 1, color: "#fff", weight: 0.6 });
   const capas = {};
@@ -40,7 +42,7 @@
     if (acercar) mapa.fitBounds(capas[c].getBounds(), { maxZoom: 9, padding: [60, 60] });
     pintar();
     $("panel").scrollTop = 0;
-    if (matchMedia("(max-width: 820px)").matches) document.querySelector("main").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    if (matchMedia("(max-width: 820px)").matches) $("inicio").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
 
   function grafica(m) {
@@ -137,6 +139,7 @@
   $("buscar").addEventListener("input", () => { $("buscar").setCustomValidity(""); buscar(true); });
   $("buscador").addEventListener("submit", (ev) => { ev.preventDefault(); $("buscar").setCustomValidity(""); buscar(false); });
 
+  $("total-pais").textContent = num(total27.nino_fuerte);
   $("ajuste-pais").textContent = `${factor < 1 ? "−" : "+"}${Math.abs(Math.round(100 * (factor - 1)))} %`;
   $("leyenda").innerHTML = "<b>Toneladas en 2027</b>" + TRAMOS.map(([, c, t]) => `<div><i style="background:${c}"></i>${t}</div>`).join("")
     + '<div><i style="background:' + SIN + '"></i>sin pronóstico</div>';

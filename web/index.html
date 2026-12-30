@@ -10,19 +10,13 @@
 <meta property="og:title" content="Café Predice: cosecha de café por municipio">
 <meta property="og:description" content="Toca un municipio y mira su cosecha esperada en 2027, su rango y su error.">
 <meta property="og:type" content="website">
-<link rel="icon" href="icono.svg?v=20261229d" type="image/svg+xml">
+<link rel="icon" href="icono.svg?v=20261229f" type="image/svg+xml">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=20261229d">
+<link rel="stylesheet" href="estilo.css?v=20261229f">
 </head>
 <body>
 <header>
-  <div class="marca">
-    <img src="icono.svg?v=20261229d" alt="" width="48" height="48">
-    <div>
-      <h1>Café Predice <span class="autor">por Mateo Iglesias</span></h1>
-      <p>Cosecha de café esperada en 2027, municipio por municipio</p>
-    </div>
-  </div>
+  <a class="marca" href="#portada"><img src="icono.svg?v=20261229f" alt="" width="36" height="36">Café Predice</a>
   <nav aria-label="Secciones">
     <a href="#como">Cómo se hizo</a>
     <a href="#precision">Precisión</a>
@@ -30,19 +24,40 @@
     <a href="#limites">Límites</a>
     <a href="#fuentes">Fuentes</a>
   </nav>
-  <form id="buscador" role="search">
-    <label for="buscar">Buscar municipio</label>
-    <input id="buscar" list="lista" autocomplete="off" placeholder="Ej.: Pitalito, Huila">
-    <datalist id="lista"></datalist>
-  </form>
 </header>
-<main id="inicio">
-  <div class="zona-mapa">
-    <div id="mapa" aria-label="Mapa de municipios cafeteros"></div>
-    <div id="leyenda"></div>
+<main>
+<section id="portada">
+  <h1>¿Cuánto café dará cada municipio de Colombia en 2027?</h1>
+  <p class="respuesta">El Niño puede cambiar la cosecha y no afecta igual a todos los municipios. Aquí se calcula cuánto café daría cada uno y cuánto puede fallar ese cálculo.</p>
+  <p class="autor">Por <b>Mateo Iglesias</b></p>
+  <p class="nota">Proyecto independiente con datos públicos de 2007 a 2025.</p>
+  <dl class="cifras">
+    <div><dt>toneladas de café verde se esperan en el país si se confirma un Niño fuerte, lo más probable hoy</dt><dd id="total-pais">816.528</dd></div>
+    <div><dt>es el error habitual: si el pronóstico dice 100 toneladas, lo normal es equivocarse por unas 21</dt><dd>21 %</dd></div>
+    <div><dt>municipios tienen riesgo mayor ante El Niño, por ser zonas bajas y con más meses secos</dt><dd>60 de 636</dd></div>
+  </dl>
+</section>
+
+<section id="mapa-seccion">
+  <div class="cabeza">
+    <div>
+      <h2>Cuánto se espera en cada municipio</h2>
+      <p>Entre más oscuro el color, más café. Toca un municipio o búscalo por su nombre.</p>
+    </div>
+    <form id="buscador" role="search">
+      <label for="buscar">Buscar municipio</label>
+      <input id="buscar" list="lista" autocomplete="off" placeholder="Ej.: Pitalito, Huila">
+      <datalist id="lista"></datalist>
+    </form>
   </div>
-  <aside id="panel" aria-live="polite"></aside>
-</main>
+  <div class="tablero" id="inicio">
+    <div class="zona-mapa">
+      <div id="mapa" aria-label="Mapa de municipios cafeteros"></div>
+      <div id="leyenda"></div>
+    </div>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+</section>
 
 <div class="explica">
   <section id="como">
@@ -163,9 +178,10 @@
     </div>
   </section>
 </div>
+</main>
 <footer><p>Hecho por <b>Mateo Iglesias</b>. Proyecto independiente, sin vínculo con las entidades que publican los datos.</p><a href="#inicio">Volver al mapa</a></footer>
 <script src="lib/leaflet.js"></script>
-<script src="datos.js?v=20261229d"></script>
-<script src="app.js?v=20261229d"></script>
+<script src="datos.js?v=20261229f"></script>
+<script src="app.js?v=20261229f"></script>
 </body>
 </html>

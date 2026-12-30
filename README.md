@@ -6,7 +6,7 @@ Pronóstico de la cosecha de café de 636 municipios de Colombia, en un mapa web
 
 **Página:** [cosecha.escuelacafetera.com](https://cosecha.escuelacafetera.com)
 
-![Mapa con la cosecha esperada en Pitalito, Huila](pagina.jpg)
+![Portada de la página con la pregunta, tres cifras y el mapa](pagina.jpg)
 
 Al tocar un municipio se ve su cosecha esperada en 2027, el rango probable, cómo cambia
 con El Niño o La Niña, el estimado de 2026, qué influyó en el cálculo y cuánto falló el método en años pasados.
