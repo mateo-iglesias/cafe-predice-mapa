@@ -17,6 +17,7 @@ header { background: var(--tostado); color: #fff; display: flex; flex-wrap: wrap
 .marca { display: flex; align-items: center; gap: 14px; }
 .marca img { display: block; }
 h1 { font-size: 1.6rem; line-height: 1.15; letter-spacing: -.015em; }
+h1 .autor { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: #e6d3bf; white-space: nowrap; }
 header p { color: #e6d3bf; }
 nav { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-left: auto; }
 nav a { color: #f3e3d1; text-decoration: none; padding: 10px 0; font-size: .95rem; }

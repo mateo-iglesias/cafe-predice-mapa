@@ -1,5 +1,7 @@
 # Café Predice
 
+Por **Mateo Iglesias**
+
 Pronóstico de la cosecha de café de 636 municipios de Colombia, en un mapa web.
 
 **Página:** [cosecha.escuelacafetera.com](https://cosecha.escuelacafetera.com)
@@ -77,4 +79,4 @@ python3 src/limpiar.py
   El Niño: índice RONI de la NOAA. Mapa: DANE, MGN 2024.
 - El mapa usa [Leaflet](https://leafletjs.com), con su propia licencia en `web/lib/`.
 
-Proyecto independiente, sin vínculo con las entidades que publican los datos.
+Hecho por Mateo Iglesias. Proyecto independiente, sin vínculo con las entidades que publican los datos.
